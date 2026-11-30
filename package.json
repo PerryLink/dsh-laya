@@ -66,6 +66,7 @@
     }
   },
   "scripts": {
+    "coverage": "node --test --experimental-test-coverage",
     "check:readmes": "node scripts/check-readme-sync.mjs",
     "test": "node --test"
   },
