@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-laya-hero-en-dark.webp">
-  <img src="docs/assets/dsh-laya-hero-en-light.webp" width="100%" alt="dsh-laya स्थानीय निर्णय उपकरण: बाईं ओर शीर्षक और मूल्य; दाईं ओर लूपबैक laya-mcp serve पैनल state + questions लेकर तीन टाइप्ड रीडिंग देता है — noul 0.5457 उसके अनिश्चितता बैंड के साथ, एक चुना हुआ choice लेबल, और क्रमबद्ध स्केल पर score स्थिति — नीचे state STAYS LOCAL।">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-hero-en-light.webp" width="100%" alt="dsh-laya स्थानीय निर्णय उपकरण: बाईं ओर शीर्षक और मूल्य; दाईं ओर लूपबैक laya-mcp serve पैनल state + questions लेकर तीन टाइप्ड रीडिंग देता है — noul 0.5457 उसके अनिश्चितता बैंड के साथ, एक चुना हुआ choice लेबल, और क्रमबद्ध स्केल पर score स्थिति — नीचे state STAYS LOCAL।">
 </picture>
 
 # dsh-laya
@@ -44,11 +44,11 @@ Laya एक ऐसा मॉडल है जो केवल टाइप्ड
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-laya-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-laya-flow-v5-light.svg" width="100%" alt="dsh-laya संरचना: एक लूपबैक सीमा के दोनों ओर Host और Python sidecar। ऊपर laya_plan बिना फ़ॉरवर्ड पास के /plan से बजट अंकगणित करता है; नीचे laya_ask एक फ़ॉरवर्ड पास के लिए /ask पर जाता है और तीन टाइप्ड निर्गमों में बँटता है — noul संभावना और उसका बैंड, एक choice लेबल, और score क्रमबद्ध स्केल पर स्थिति। डिफ़ॉल्ट 127.0.0.1:8787 है, इसलिए state STAYS LOCAL।">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-flow-v5-light.svg" width="100%" alt="dsh-laya संरचना: एक लूपबैक सीमा के दोनों ओर Host और Python sidecar। ऊपर laya_plan बिना फ़ॉरवर्ड पास के /plan से बजट अंकगणित करता है; नीचे laya_ask एक फ़ॉरवर्ड पास के लिए /ask पर जाता है और तीन टाइप्ड निर्गमों में बँटता है — noul संभावना और उसका बैंड, एक choice लेबल, और score क्रमबद्ध स्केल पर स्थिति। डिफ़ॉल्ट 127.0.0.1:8787 है, इसलिए state STAYS LOCAL।">
 </picture>
 
-![dsh-laya का असली टर्मिनल रन](docs/assets/dsh-laya-demo.gif)
+![dsh-laya का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-demo.gif)
 
 *इस रिपॉज़िटरी के असली रन का एनिमेटेड रीप्ले (2026-11-21)।*
 

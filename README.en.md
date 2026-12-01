@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-laya-hero-en-dark.webp">
-  <img src="docs/assets/dsh-laya-hero-en-light.webp" width="100%" alt="dsh-laya local decision instrument: title and value copy on the left; on the right, the loopback laya-mcp serve panel takes state + questions and gives three typed readouts — noul 0.5457 with its uncertainty band, one chosen choice label, and a score position on an ordered scale — with state STAYS LOCAL at the foot.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-hero-en-light.webp" width="100%" alt="dsh-laya local decision instrument: title and value copy on the left; on the right, the loopback laya-mcp serve panel takes state + questions and gives three typed readouts — noul 0.5457 with its uncertainty band, one chosen choice label, and a score position on an ordered scale — with state STAYS LOCAL at the foot.">
 </picture>
 
 # dsh-laya
@@ -46,15 +46,15 @@ The default endpoint is `http://127.0.0.1:8787`: the state does not leave this m
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-laya-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-laya-flow-v5-light.svg" width="100%" alt="dsh-laya structure: Host and Python sidecar on opposite sides of one loopback boundary. Above, laya_plan crosses to /plan for budget arithmetic with no forward pass; below, laya_ask crosses to /ask for one forward pass and fans into three typed exits — noul probability with its band, one choice label, and a position on an ordered score scale. The default is 127.0.0.1:8787, so state STAYS LOCAL.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-flow-v5-light.svg" width="100%" alt="dsh-laya structure: Host and Python sidecar on opposite sides of one loopback boundary. Above, laya_plan crosses to /plan for budget arithmetic with no forward pass; below, laya_ask crosses to /ask for one forward pass and fans into three typed exits — noul probability with its band, one choice label, and a position on an ordered score scale. The default is 127.0.0.1:8787, so state STAYS LOCAL.">
 </picture>
 
 </div>
 
 ## Three-step setup
 
-![dsh-laya: real terminal run](docs/assets/dsh-laya-demo.gif)
+![dsh-laya: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-demo.gif)
 
 *Animated replay of a real run in this repository (2026-11-21).*
 

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-laya-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-laya-hero-zh-light.webp" width="100%" alt="dsh-laya 本地决策仪表：左侧是标题与价值说明；右侧为 loopback 的 laya-mcp serve 面板，输入 state + questions 后给出 noul 0.5457（uncertain）、choice 选中一个标签、score 在刻度上的位置；底部标注 state STAYS LOCAL。">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-hero-zh-light.webp" width="100%" alt="dsh-laya 本地决策仪表：左侧是标题与价值说明；右侧为 loopback 的 laya-mcp serve 面板，输入 state + questions 后给出 noul 0.5457（uncertain）、choice 选中一个标签、score 在刻度上的位置；底部标注 state STAYS LOCAL。">
 </picture>
 
 # dsh-laya
@@ -46,15 +46,15 @@ Laya 是一个只回答有类型判断的模型：`noul` 给出「真」的概�
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-laya-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-laya-flow-v5-light.svg" width="100%" alt="dsh-laya 结构图：loopback 边界两侧是 Host 与 Python sidecar；上方 laya_plan 走 /plan 做预算算术，不跑前向传播；下方 laya_ask 走 /ask 跑一次前向传播，再分成 noul 的概率与分带、choice 的标签、score 的刻度位置三条类型出口；默认 127.0.0.1:8787，state STAYS LOCAL。">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-flow-v5-light.svg" width="100%" alt="dsh-laya 结构图：loopback 边界两侧是 Host 与 Python sidecar；上方 laya_plan 走 /plan 做预算算术，不跑前向传播；下方 laya_ask 走 /ask 跑一次前向传播，再分成 noul 的概率与分带、choice 的标签、score 的刻度位置三条类型出口；默认 127.0.0.1:8787，state STAYS LOCAL。">
 </picture>
 
 </div>
 
 ## 三步上手
 
-![dsh-laya 真实终端运行](docs/assets/dsh-laya-demo.gif)
+![dsh-laya 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-demo.gif)
 
 *本仓库真实运行的动图回放（2026-11-21）。*
 
