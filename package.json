@@ -1,6 +1,6 @@
 {
   "name": "dsh-laya",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "Laya typed decisions (noul / choice / score) as a first-class Cordis service and model-visible tools for DeepSeek Harness.",
   "keywords": [
     "dsh-plugin",
@@ -15,7 +15,7 @@
   "type": "module",
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.2.0-0 <0.4.0-0"
+    "dsh": ">=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0"
   },
   "main": "./index.js",
   "exports": {
@@ -58,7 +58,7 @@
     "labels": []
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.2"
+    "@deepseek-ai/cordis": "^4.0.2 || ~4.2.0-alpha.3"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": {
