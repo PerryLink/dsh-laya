@@ -11,8 +11,6 @@
 
 As decisões tipadas do Laya (`noul`, `choice`, `score`) chegam ao DeepSeek Harness como um serviço Cordis de primeira classe, `ctx.laya`, e duas ferramentas visíveis para o modelo, `laya_ask` e `laya_plan`: ele não escreve prosa, apenas rótulos, probabilidades calibradas e posições em uma escala.
 
-Última verificação: DeepSeek Harness.
-
 Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
