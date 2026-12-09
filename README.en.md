@@ -7,7 +7,7 @@
 
 # dsh-laya
 
-Current version `0.1.9`.
+Current release tag `v0.1.11` (this fix is `0.1.12`, not yet published; npm latest may lag at `0.1.10`).
 
 **Turn yes/no, which-one, and how-much into one local forward pass — probabilities come back to the host, and the state never leaves this machine.**
 
@@ -18,7 +18,7 @@ Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.1.8%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.0%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-laya?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-laya)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-laya/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-laya/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibility)
@@ -61,6 +61,8 @@ The default endpoint is `http://127.0.0.1:8787`: the state does not leave this m
 Two pieces, because Laya is PyTorch and cannot live inside a Node plugin.
 
 1. **Start the sidecar** (the half that actually holds the model):
+
+   Prerequisites: Python >= 3.10; PyTorch (CPU works and is reported as `degraded`); the first `laya-mcp serve` downloads a ~650 MB checkpoint; `127.0.0.1:8787` must be free.
 
    ```sh
    pip install "laya-mcp[mcp]"
@@ -298,18 +300,19 @@ Verified against the registration surface in `index.js` and `cordis.patch.yml`. 
 
 | Surface | Status |
 |---|---|
-| Harness | Verified against `dsh-v0.1.8-alpha.1` (the host release this build targets); requires `>=0.1.8-alpha.1 <0.3.0` (`engines.dsh` in `package.json`) |
+| Harness | Verified against `dsh-v0.2.3-alpha.4` (repository tag `v0.1.11`); `engines.dsh` is `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` (CI runs Node 22 and 24) |
 | Platforms | Anywhere DSH runs, plus a local Python sidecar (PyTorch); verified on an RTX 5060 with CUDA, and a CPU fallback is reported as `degraded` |
 | Model | A Laya checkpoint (`noul` / `choice` / `score`); not a generative model, and it cannot write text, code, or commands |
-| CI | `ubuntu-latest` and `windows-latest` × Node 22 / 24: `npm test` + `npm run check:readmes` |
+| CI | `ubuntu-latest` and `windows-latest` × Node 22 / 24: `pnpm install --frozen-lockfile` + `pnpm test` + `pnpm run check:readmes` |
 
 ## Ecosystem & quality
 
-- [npm package](https://www.npmjs.com/package/dsh-laya) (currently 0.1.8)
+- [npm package](https://www.npmjs.com/package/dsh-laya) (npm latest may lag this repository's `v0.1.11` tag; at review time npm served `0.1.10`, and `0.1.11` / `0.1.12` were not published — the npm page is authoritative)
 - [dshfind plugin page](https://dshfind.com/plugins/PerryLink/dsh-laya) (installs and ranking; same source as the badge)
-- [Laya upstream](https://github.com/NandhaKishorM/laya) (the model weights and the `laya-mcp` sidecar; Apache-2.0)
-- **CI**: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `npm test` and `npm run check:readmes` on two OSes × two Node versions, with deliberately no `npm install` step — the tests cover only the pure surface (`plan.js`, `sidecar.js`) and need no mounted harness.
+- [Laya upstream](https://github.com/NandhaKishorM/laya) (the model weights and inference code; Apache-2.0)
+- [laya-mcp sidecar](https://github.com/PerryLink/laya-mcp) (the PyPI `laya-mcp` package, maintained by PerryLink; Apache-2.0)
+- **CI**: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `pnpm install --frozen-lockfile`, `pnpm test`, and `pnpm run check:readmes` on two OSes × two Node versions; `test/index.test.js` mounts `index.js` on a real Cordis context, the real tool registry, and a loopback mock sidecar, alongside the pure `plan.js` / `sidecar.js` tests.
 
 ## Development
 
@@ -342,7 +345,7 @@ Topics: `dsh-plugin`, `deepseek-harness`, `cordis`, `laya`, `decision-model`, `s
 This project is part of the DeepSeek Harness plugin family from [PerryLink](https://github.com/PerryLink) (all Apache-2.0). If it is useful, **a star helps the next person find it** — nothing is gated behind it.
 
 - [@PerryLink](https://github.com/PerryLink) — creator and maintainer: the `ctx.laya` service, the `laya_ask` / `laya_plan` tools, the sidecar lifecycle (`never` / `attach` / `spawn`), and the five-language docs.
-- [Convai Innovations / Laya](https://github.com/NandhaKishorM/laya) — authors of the upstream model and the `laya-mcp` sidecar; this plugin is an independent integration, not an official component of that project.
+- [Convai Innovations / Laya](https://github.com/NandhaKishorM/laya) — authors of the upstream Laya model; the PyPI `laya-mcp` sidecar is maintained by [PerryLink](https://github.com/PerryLink) and is not an official component of that upstream project. This plugin is an independent integration.
 
 <details>
 <summary>Expand all plugins</summary>
@@ -399,6 +402,6 @@ This project is part of the DeepSeek Harness plugin family from [PerryLink](http
 
 ## License
 
-[LICENSE](LICENSE) (Apache License 2.0) © 2026 dsh-laya contributors. Laya is Apache-2.0 by Convai Innovations; this is an independent integration and is not affiliated with or endorsed by that project.
+[LICENSE](LICENSE) (Apache License 2.0) © 2026 dsh-laya contributors. The Laya model weights are Apache-2.0 by Convai Innovations; the `laya-mcp` sidecar is Apache-2.0 by PerryLink. This is an independent integration and is not affiliated with or endorsed by that project.
 
 <p align="center"><sub>Apache-2.0 · Community plugin, not affiliated with DeepSeek.</sub></p>
