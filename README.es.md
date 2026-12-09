@@ -7,6 +7,8 @@
 
 # dsh-laya
 
+Versión actual: tag `v0.1.11` del repositorio (la corrección `0.1.12` aún no está publicada; npm latest puede quedarse en `0.1.10`).
+
 **Convierte sí/no, cuál y cuánto en un único pase local hacia delante: las probabilidades vuelven al host y el estado no sale de esta máquina.**
 
 Las decisiones tipadas de Laya (`noul`, `choice`, `score`) llegan a DeepSeek Harness como un servicio Cordis de primera clase, `ctx.laya`, y dos herramientas visibles para el modelo, `laya_ask` y `laya_plan`: no escribe prosa, solo etiquetas, probabilidades calibradas y posiciones en una escala.
@@ -16,7 +18,7 @@ Las decisiones tipadas de Laya (`noul`, `choice`, `score`) llegan a DeepSeek Har
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.1.8%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.0%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
 [![npm](https://img.shields.io/npm/v/dsh-laya?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-laya)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-laya/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-laya/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
@@ -59,6 +61,8 @@ El endpoint por defecto es `http://127.0.0.1:8787`: el estado no sale de esta m�
 Dos piezas, porque Laya es PyTorch y no puede vivir dentro de un plugin de Node.
 
 1. **Arranca el sidecar** (la mitad que de verdad contiene el modelo):
+
+   Requisitos: Python >= 3.10; PyTorch (la CPU funciona y se reporta como `degraded`); el primer `laya-mcp serve` descarga un checkpoint de ~650 MB; `127.0.0.1:8787` debe estar libre.
 
    ```sh
    pip install "laya-mcp[mcp]"
@@ -296,18 +300,19 @@ Verificado contra la superficie de registro de `index.js` y `cordis.patch.yml`. 
 
 | Dimensión | Estado |
 |---|---|
-| Harness | Verificado contra `dsh-v0.1.8-alpha.1` (la versión del host a la que apunta esta build); requiere `>=0.1.8-alpha.1 <0.3.0` (`engines.dsh` en `package.json`) |
+| Harness | Verificado contra `dsh-v0.2.3-alpha.4` (tag del repositorio `v0.1.11`); `engines.dsh` es `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` (CI ejecuta Node 22 y 24) |
 | Plataformas | Donde corra DSH, más un sidecar local de Python (PyTorch); verificado en una RTX 5060 con CUDA, y la caída a CPU se informa como `degraded` |
 | Modelo | Un checkpoint de Laya (`noul` / `choice` / `score`); no es un modelo generativo y no escribe texto, código ni comandos |
-| CI | `ubuntu-latest` y `windows-latest` × Node 22 / 24: `npm test` + `npm run check:readmes` |
+| CI | `ubuntu-latest` y `windows-latest` × Node 22 / 24: `pnpm install --frozen-lockfile` + `pnpm test` + `pnpm run check:readmes` |
 
 ## Ecosistema y calidad
 
-- [Paquete npm](https://www.npmjs.com/package/dsh-laya) (actualmente 0.1.8)
+- [Paquete npm](https://www.npmjs.com/package/dsh-laya) (npm latest puede quedarse atrás del tag `v0.1.11` del repositorio; en esta revisión npm servía `0.1.10` y `0.1.11` / `0.1.12` no estaban publicadas — la página de npm es la fuente)
 - [Página en dshfind](https://dshfind.com/plugins/PerryLink/dsh-laya) (instalaciones y ranking; misma fuente que la insignia)
-- [Upstream de Laya](https://github.com/NandhaKishorM/laya) (los pesos del modelo y el sidecar `laya-mcp`; Apache-2.0)
-- **CI**: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) ejecuta `npm test` y `npm run check:readmes` en dos sistemas × dos versiones de Node, deliberadamente sin paso de `npm install`: las pruebas solo cubren la superficie pura (`plan.js`, `sidecar.js`) y no necesitan un harness montado.
+- [Upstream de Laya](https://github.com/NandhaKishorM/laya) (los pesos del modelo y el código de inferencia; Apache-2.0)
+- [sidecar laya-mcp](https://github.com/PerryLink/laya-mcp) (el paquete `laya-mcp` de PyPI, mantenido por PerryLink; Apache-2.0)
+- **CI**: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) ejecuta `pnpm install --frozen-lockfile`, `pnpm test` y `pnpm run check:readmes` en dos sistemas × dos versiones de Node; `test/index.test.js` monta `index.js` sobre un contexto Cordis real, el registro de herramientas real y un sidecar mock en loopback, junto a las pruebas puras de `plan.js` / `sidecar.js`.
 
 ## Desarrollo
 
@@ -340,7 +345,7 @@ Topics: `dsh-plugin`, `deepseek-harness`, `cordis`, `laya`, `decision-model`, `s
 Este proyecto forma parte de la familia de plugins de DeepSeek Harness de [PerryLink](https://github.com/PerryLink) (todos Apache-2.0). Si te resulta útil, **una estrella ayuda a que la siguiente persona lo encuentre**: no hay nada bloqueado tras ella.
 
 - [@PerryLink](https://github.com/PerryLink) — creador y mantenedor: el servicio `ctx.laya`, las herramientas `laya_ask` / `laya_plan`, el ciclo de vida del sidecar (`never` / `attach` / `spawn`) y la documentación en cinco idiomas.
-- [Convai Innovations / Laya](https://github.com/NandhaKishorM/laya) — autores del modelo upstream y del sidecar `laya-mcp`; este plugin es una integración independiente, no un componente oficial de ese proyecto.
+- [Convai Innovations / Laya](https://github.com/NandhaKishorM/laya) — autores del modelo upstream Laya; el sidecar `laya-mcp` de PyPI lo mantiene [PerryLink](https://github.com/PerryLink) y no es un componente oficial de ese proyecto upstream. Este plugin es una integración independiente.
 
 <details>
 <summary>Mostrar todos los plugins</summary>
@@ -397,6 +402,6 @@ Este proyecto forma parte de la familia de plugins de DeepSeek Harness de [Perry
 
 ## Licencia
 
-[LICENSE](LICENSE) (Apache License 2.0) © 2026 dsh-laya contributors. Laya es Apache-2.0 de Convai Innovations; esta es una integración independiente y no está afiliada ni respaldada por ese proyecto.
+[LICENSE](LICENSE) (Apache License 2.0) © 2026 dsh-laya contributors. Los pesos del modelo Laya son Apache-2.0 de Convai Innovations; el sidecar `laya-mcp` es Apache-2.0 de PerryLink. Esta es una integración independiente y no está afiliada ni respaldada por ese proyecto.
 
 <p align="center"><sub>Apache-2.0 · Plugin de la comunidad, no afiliado a DeepSeek.</sub></p>

@@ -15,14 +15,16 @@ Source lives under src/ (or the entry declared in package.json exports); tests l
 Run from the repository root; every command below is declared in package.json.
 
 ```
-npm ci
-npm run test
-# no aggregate check yet: add a check script (DSH-CRAFT CR-05)
+pnpm install --frozen-lockfile
+pnpm test
+pnpm run check:readmes
 ```
 
 ## Gate
 
-No aggregate gate is defined yet. Add a `check` script that runs the documented build/typecheck/test/lint chain (DSH-CRAFT CR-05); until then this repository is not C1-compliant. Do not claim a green gate.
+`pnpm run check` runs the test suite, including the real-Cordis + mock-sidecar
+mount of `index.js`; `pnpm run check:readmes` gates all five READMEs. Do not
+claim a full DSH profile install smoke — none is defined.
 
 ## Invariants
 

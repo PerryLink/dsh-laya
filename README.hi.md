@@ -7,6 +7,8 @@
 
 # dsh-laya
 
+वर्तमान संस्करण: रिपॉज़िटरी tag `v0.1.11` (यह सुधार `0.1.12` अभी प्रकाशित नहीं है; npm latest `0.1.10` पर पीछे रह सकता है)।
+
 **हाँ/नहीं, कौन-सा और कितना — इन्हें एक स्थानीय फ़ॉरवर्ड पास में बदलें: संभावनाएँ होस्ट को लौटती हैं और state इस मशीन से बाहर नहीं जाता।**
 
 Laya के टाइप्ड निर्णय (`noul`, `choice`, `score`) DeepSeek Harness में पहले दर्जे की Cordis सेवा `ctx.laya` और दो मॉडल-दृश्य टूल `laya_ask` / `laya_plan` के रूप में आते हैं: यह गद्य नहीं लिखता, केवल लेबल, कैलिब्रेटेड संभावनाएँ और स्केल पर स्थिति देता है।
@@ -16,7 +18,7 @@ Laya के टाइप्ड निर्णय (`noul`, `choice`, `score`) De
 [स्थापना](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.1.8%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.0%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-laya?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-laya)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-laya/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-laya/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#संगतता)
@@ -59,6 +61,8 @@ Laya एक ऐसा मॉडल है जो केवल टाइप्ड
 दो टुकड़े, क्योंकि Laya PyTorch है और किसी Node प्लगइन के भीतर नहीं रह सकता।
 
 1. **sidecar शुरू करें** (वही आधा हिस्सा जिसके पास वास्तव में मॉडल है):
+
+   पूर्वापेक्षाएँ: Python >= 3.10; PyTorch (CPU पर भी चलता है और `degraded` के रूप में रिपोर्ट होता है); पहला `laya-mcp serve` लगभग 650 MB का checkpoint डाउनलोड करता है; `127.0.0.1:8787` खाली होना चाहिए।
 
    ```sh
    pip install "laya-mcp[mcp]"
@@ -296,18 +300,19 @@ Windows पर कंसोल स्क्रिप्ट `.cmd` शिम ह�
 
 | पहलू | स्थिति |
 |---|---|
-| Harness | `dsh-v0.1.8-alpha.1` के विरुद्ध सत्यापित (यही वह होस्ट रिलीज़ है जिसके लिए यह बिल्ड है); `>=0.1.8-alpha.1 <0.3.0` चाहिए (`package.json` में `engines.dsh`) |
+| Harness | `dsh-v0.2.3-alpha.4` के विरुद्ध सत्यापित (रिपॉज़िटरी tag `v0.1.11`); `engines.dsh` है `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` (CI Node 22 और 24 पर चलता है) |
 | प्लेटफ़ॉर्म | जहाँ DSH चले, साथ में स्थानीय Python sidecar (PyTorch); RTX 5060 / CUDA पर सत्यापित, और CPU पर गिरना `degraded` के रूप में सूचित होता है |
 | मॉडल | Laya चेकपॉइंट (`noul` / `choice` / `score`); यह जनरेटिव मॉडल नहीं है और टेक्स्ट, कोड या कमांड नहीं लिख सकता |
-| CI | `ubuntu-latest` और `windows-latest` × Node 22 / 24: `npm test` + `npm run check:readmes` |
+| CI | `ubuntu-latest` और `windows-latest` × Node 22 / 24: `pnpm install --frozen-lockfile` + `pnpm test` + `pnpm run check:readmes` |
 
 ## इकोसिस्टम और गुणवत्ता
 
-- [npm पैकेज](https://www.npmjs.com/package/dsh-laya) (अभी 0.1.8)
+- [npm पैकेज](https://www.npmjs.com/package/dsh-laya) (npm latest रिपॉज़िटरी tag `v0.1.11` से पीछे रह सकता है; इस समीक्षा में npm `0.1.10` पर था और `0.1.11` / `0.1.12` प्रकाशित नहीं थे — npm पृष्ठ ही अधिकारिक है)
 - [dshfind प्लगइन पेज](https://dshfind.com/plugins/PerryLink/dsh-laya) (इंस्टॉल और रैंकिंग; बैज का वही स्रोत)
-- [Laya upstream](https://github.com/NandhaKishorM/laya) (मॉडल वेट और `laya-mcp` sidecar का स्रोत; Apache-2.0)
-- **CI**: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) दो OS × दो Node संस्करणों पर `npm test` और `npm run check:readmes` चलाता है, जानबूझकर बिना `npm install` चरण के — परीक्षण केवल शुद्ध सतह (`plan.js`, `sidecar.js`) कवर करते हैं और उन्हें माउंटेड harness की ज़रूरत नहीं।
+- [Laya upstream](https://github.com/NandhaKishorM/laya) (मॉडल वेट और inference कोड; Apache-2.0)
+- [laya-mcp sidecar](https://github.com/PerryLink/laya-mcp) (PyPI पैकेज `laya-mcp`, PerryLink द्वारा अनुरक्षित; Apache-2.0)
+- **CI**: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) दो OS × दो Node संस्करणों पर `pnpm install --frozen-lockfile`, `pnpm test` और `pnpm run check:readmes` चलाता है; `test/index.test.js` वास्तविक Cordis context, वास्तविक tool registry और लूपबैक mock sidecar पर `index.js` माउंट करता है, साथ में `plan.js` / `sidecar.js` के शुद्ध परीक्षण।
 
 ## डेवलपमेंट
 
@@ -340,7 +345,7 @@ Topics: `dsh-plugin`, `deepseek-harness`, `cordis`, `laya`, `decision-model`, `s
 यह परियोजना [PerryLink](https://github.com/PerryLink) द्वारा अनुरक्षित DeepSeek Harness प्लगइन परिवार का हिस्सा है (सभी Apache-2.0)। अगर यह उपयोगी हो, **एक star अगले व्यक्ति को इसे खोजने में मदद करता है** — इसके पीछे कुछ भी बंद नहीं है।
 
 - [@PerryLink](https://github.com/PerryLink) — निर्माता और अनुरक्षक: `ctx.laya` सेवा, `laya_ask` / `laya_plan` टूल, sidecar जीवनचक्र (`never` / `attach` / `spawn`) और पाँच भाषाओं का दस्तावेज़।
-- [Convai Innovations / Laya](https://github.com/NandhaKishorM/laya) — upstream मॉडल और `laya-mcp` sidecar के लेखक; यह प्लगइन एक स्वतंत्र इंटीग्रेशन है, उस परियोजना का आधिकारिक घटक नहीं।
+- [Convai Innovations / Laya](https://github.com/NandhaKishorM/laya) — upstream Laya मॉडल के लेखक; PyPI का `laya-mcp` sidecar [PerryLink](https://github.com/PerryLink) द्वारा अनुरक्षित है और उस upstream परियोजना का आधिकारिक घटक नहीं है। यह प्लगइन एक स्वतंत्र इंटीग्रेशन है।
 
 <details>
 <summary>सभी प्लगइन दिखाएँ</summary>
@@ -397,6 +402,6 @@ Topics: `dsh-plugin`, `deepseek-harness`, `cordis`, `laya`, `decision-model`, `s
 
 ## लाइसेंस
 
-[LICENSE](LICENSE) (Apache License 2.0) © 2026 dsh-laya contributors. Laya, Convai Innovations द्वारा Apache-2.0 के अंतर्गत है; यह एक स्वतंत्र इंटीग्रेशन है और उस upstream परियोजना से संबद्ध या उसकी अनुमोदित नहीं है।
+[LICENSE](LICENSE) (Apache License 2.0) © 2026 dsh-laya contributors. Laya मॉडल वेट Convai Innovations द्वारा Apache-2.0 के अंतर्गत हैं; `laya-mcp` sidecar PerryLink द्वारा Apache-2.0 के अंतर्गत है। यह एक स्वतंत्र इंटीग्रेशन है और उस upstream परियोजना से संबद्ध या उसकी अनुमोदित नहीं है।
 
 <p align="center"><sub>Apache-2.0 · समुदाय प्लगइन, DeepSeek से संबद्ध नहीं।</sub></p>

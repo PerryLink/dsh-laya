@@ -5,10 +5,11 @@ This file keeps no separate version matrix of its own.
 
 ## Host (`@deepseek-ai/dsh`) and Node
 
-- `engines.dsh`: `>=0.2.0-0 <0.4.0-0`
+- `engines.dsh`: `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0`
 - `engines.node`: `^22.19.0 || >=24.0.0`
-- `peerDependencies` for DSH packages: none declared.
-- Other peers (not DSH releases): `@deepseek-ai/cordis` `^4.0.2`
+- `peerDependencies` for DSH packages: `@deepseek-ai/dsh-tools`
+  `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0` (imported directly by `index.js`).
+- Other peers (not DSH releases): `@deepseek-ai/cordis` `^4.0.2 || ~4.2.0-alpha.3`
 
 ## Client / host shape
 
@@ -22,12 +23,14 @@ This file keeps no separate version matrix of its own.
 
 ## Verification
 
-- `pnpm install`
+- `pnpm install --frozen-lockfile`
 - `pnpm run check` — aggregate gate, declared in `package.json`.
-- `pnpm test` — `node --test`
+- `pnpm test` — `node --test`, including the real-Cordis + mock-sidecar mount
+  of `index.js` (`test/index.test.js`).
+- `pnpm run check:readmes` — all five READMEs share structure and config keys.
 
 ## Known limitations
 
-- Manifest declarations only: no DSH release was installed, upgraded or downgraded
-  and run against this plugin in this pass.
+- Manifest declarations plus a real Cordis/tool-registry mount; no complete DSH
+  profile install was run against this plugin in this pass.
 - No CI matrix tests every release admitted by the declared ranges.

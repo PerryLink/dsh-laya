@@ -17,19 +17,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
+          cache: pnpm
 
-      # There is no `npm install` step, and that is the point. `index.js` imports
-      # `@deepseek-ai/dsh-tools`, which resolves only inside a harness profile -
-      # which is why the plugin's contract lives in `plan.js` and imports nothing.
-      # A test that needs a harness mounted to run is a test that does not run.
-      #
-      # `npm test` rather than `node --test` on purpose: the script has been
+      # `index.js` imports `@deepseek-ai/dsh-tools`, so the mount test needs the
+      # real tool-registry chain installed. `test/index.test.js` mounts a real
+      # Cordis context and a loopback mock sidecar; the pure `plan.js` /
+      # `sidecar.js` tests still run without a harness.
+      - run: pnpm install --frozen-lockfile
+
+      # `pnpm test` rather than `node --test` on purpose: the script has been
       # declared in package.json since the first commit, and asserting that the
       # declared entry point actually works is half of what this job is for.
-      - run: npm test
+      - run: pnpm test
 
       - name: README sync (five languages)
-        run: npm run check:readmes
+        run: pnpm run check:readmes

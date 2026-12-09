@@ -1,6 +1,6 @@
 {
   "name": "dsh-laya",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "description": "Laya typed decisions (noul / choice / score) as a first-class Cordis service and model-visible tools for DeepSeek Harness.",
   "keywords": [
     "dsh-plugin",
@@ -58,7 +58,8 @@
     "labels": []
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.2 || ~4.2.0-alpha.3"
+    "@deepseek-ai/cordis": "^4.0.2 || ~4.2.0-alpha.3",
+    "@deepseek-ai/dsh-tools": ">=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": {
@@ -75,5 +76,14 @@
   "author": {
     "name": "PerryLink",
     "url": "https://github.com/PerryLink"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.2.0-alpha.3",
+    "@deepseek-ai/dsh-session": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-session-data": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-session-projection": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-system-prompt": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-tool-registry-native": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-tools": "0.2.3-alpha.4"
   }
 }

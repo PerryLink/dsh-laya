@@ -2,6 +2,39 @@
 
 ## [Unreleased]
 
+## [0.1.12] - 2026-12-09
+
+### Fixed
+
+- **Compatibility documentation now matches `package.json`.** All five READMEs
+  and `docs/compatibility.md` state the actual `engines.dsh`
+  (`>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0`) and the `dsh-v0.2.3-alpha.4`
+  verification instead of the stale `>=0.1.8 <0.3.0` claim; the DSH badge now
+  reads `>=0.2 <0.4`.
+- **Release-chain claims.** The READMEs no longer call 0.1.9 or 0.1.8 the
+  current version. They name the repository tag `v0.1.11`, state that the next
+  patch (this release, 0.1.12) is not published yet, and note that npm latest
+  may still serve 0.1.10.
+- **Sidecar prerequisites and attribution.** The quickstart now states Python
+  >= 3.10, PyTorch, the first-run ~650 MB checkpoint download, and the busy
+  127.0.0.1:8787 port before `pip install "laya-mcp[mcp]"`. The PyPI `laya-mcp`
+  package is attributed to its actual author (PerryLink), separate from the
+  upstream Laya model weights (Convai Innovations / NandhaKishorM).
+
+### Added
+
+- **A real mount test for the entry point.** `test/index.test.js` mounts
+  `index.js` on a real Cordis context, the real system-prompt and tool-registry
+  chain, and a loopback mock sidecar; it asserts the `laya` service and both
+  tools are registered, executes `/ask` and `/plan`, pins
+  `sidecar_unreachable` with no sidecar, and checks disposal unregisters
+  everything. CI installs dependencies and runs it.
+- **The README sync gate covers all five languages** (it previously checked only
+  `README.md` and `README.en.md`) and rejects the stale 0.1.8/0.1.9 version
+  claims and a missing `engines.dsh` range.
+- **`@deepseek-ai/dsh-tools` is declared as a peer.** `index.js` imports it
+  directly; a bare profile previously failed with `ERR_MODULE_NOT_FOUND`.
+
 ## [0.1.11] - 2026-12-05
 
 - Compatibility: declare DeepSeek Harness 0.2.3-alpha.4 support (>=0.2.3-0 <0.3.0-0 in engines.dsh and every @deepseek-ai/dsh-* peer range) and refresh README verification stamps.
