@@ -85,5 +85,6 @@
     "@deepseek-ai/dsh-system-prompt": "0.2.3-alpha.4",
     "@deepseek-ai/dsh-tool-registry-native": "0.2.3-alpha.4",
     "@deepseek-ai/dsh-tools": "0.2.3-alpha.4"
-  }
+  },
+  "packageManager": "pnpm@11.28.5"
 }
