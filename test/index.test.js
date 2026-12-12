@@ -20,6 +20,7 @@ import { createServer } from 'node:http'
 
 import { Context } from '@deepseek-ai/cordis'
 import SessionProjection from '@deepseek-ai/dsh-session-projection'
+import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
 import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
 import ToolsService from '@deepseek-ai/dsh-tools'
@@ -90,6 +91,9 @@ const startMockSidecar = async () => {
  */
 const mountPlugin = async (sidecarUrl) => {
   const ctx = new Context()
+  // 0.3.0: the projection registry injects `sessionData`, and the prompt/tools
+  // services inject the registry, so the provider must load before them.
+  await ctx.plugin(PersistedSessionDataService)
   // The real registry chain: ToolsService injects `systemPrompt`, which
   // injects `sessionProjections`; a native tool root makes `ctx.tools.get`
   // answer outside an agent scope.

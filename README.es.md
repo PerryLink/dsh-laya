@@ -7,13 +7,13 @@
 
 # dsh-laya
 
-Versión actual: tag `v0.1.11` del repositorio (la corrección `0.1.12` aún no está publicada; npm latest puede quedarse en `0.1.10`).
+Versión actual: tag `v0.1.11` del repositorio (la corrección `0.1.13` aún no está publicada; npm latest puede quedarse en `0.1.10`).
 
 **Convierte sí/no, cuál y cuánto en un único pase local hacia delante: las probabilidades vuelven al host y el estado no sale de esta máquina.**
 
 Las decisiones tipadas de Laya (`noul`, `choice`, `score`) llegan a DeepSeek Harness como un servicio Cordis de primera clase, `ctx.laya`, y dos herramientas visibles para el modelo, `laya_ask` y `laya_plan`: no escribe prosa, solo etiquetas, probabilidades calibradas y posiciones en una escala.
 
-Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
@@ -308,7 +308,7 @@ Verificado contra la superficie de registro de `index.js` y `cordis.patch.yml`. 
 
 ## Ecosistema y calidad
 
-- [Paquete npm](https://www.npmjs.com/package/dsh-laya) (npm latest puede quedarse atrás del tag `v0.1.11` del repositorio; en esta revisión npm servía `0.1.10` y `0.1.11` / `0.1.12` no estaban publicadas — la página de npm es la fuente)
+- [Paquete npm](https://www.npmjs.com/package/dsh-laya) (npm latest puede quedarse atrás del tag `v0.1.11` del repositorio; en esta revisión npm servía `0.1.10` y `0.1.11` / `0.1.13` no estaban publicadas — la página de npm es la fuente)
 - [Página en dshfind](https://dshfind.com/plugins/PerryLink/dsh-laya) (instalaciones y ranking; misma fuente que la insignia)
 - [Upstream de Laya](https://github.com/NandhaKishorM/laya) (los pesos del modelo y el código de inferencia; Apache-2.0)
 - [sidecar laya-mcp](https://github.com/PerryLink/laya-mcp) (el paquete `laya-mcp` de PyPI, mantenido por PerryLink; Apache-2.0)

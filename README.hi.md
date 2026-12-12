@@ -7,13 +7,13 @@
 
 # dsh-laya
 
-वर्तमान संस्करण: रिपॉज़िटरी tag `v0.1.11` (यह सुधार `0.1.12` अभी प्रकाशित नहीं है; npm latest `0.1.10` पर पीछे रह सकता है)।
+वर्तमान संस्करण: रिपॉज़िटरी tag `v0.1.11` (यह सुधार `0.1.13` अभी प्रकाशित नहीं है; npm latest `0.1.10` पर पीछे रह सकता है)।
 
 **हाँ/नहीं, कौन-सा और कितना — इन्हें एक स्थानीय फ़ॉरवर्ड पास में बदलें: संभावनाएँ होस्ट को लौटती हैं और state इस मशीन से बाहर नहीं जाता।**
 
 Laya के टाइप्ड निर्णय (`noul`, `choice`, `score`) DeepSeek Harness में पहले दर्जे की Cordis सेवा `ctx.laya` और दो मॉडल-दृश्य टूल `laya_ask` / `laya_plan` के रूप में आते हैं: यह गद्य नहीं लिखता, केवल लेबल, कैलिब्रेटेड संभावनाएँ और स्केल पर स्थिति देता है।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [स्थापना](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
@@ -308,7 +308,7 @@ Windows पर कंसोल स्क्रिप्ट `.cmd` शिम ह�
 
 ## इकोसिस्टम और गुणवत्ता
 
-- [npm पैकेज](https://www.npmjs.com/package/dsh-laya) (npm latest रिपॉज़िटरी tag `v0.1.11` से पीछे रह सकता है; इस समीक्षा में npm `0.1.10` पर था और `0.1.11` / `0.1.12` प्रकाशित नहीं थे — npm पृष्ठ ही अधिकारिक है)
+- [npm पैकेज](https://www.npmjs.com/package/dsh-laya) (npm latest रिपॉज़िटरी tag `v0.1.11` से पीछे रह सकता है; इस समीक्षा में npm `0.1.10` पर था और `0.1.11` / `0.1.13` प्रकाशित नहीं थे — npm पृष्ठ ही अधिकारिक है)
 - [dshfind प्लगइन पेज](https://dshfind.com/plugins/PerryLink/dsh-laya) (इंस्टॉल और रैंकिंग; बैज का वही स्रोत)
 - [Laya upstream](https://github.com/NandhaKishorM/laya) (मॉडल वेट और inference कोड; Apache-2.0)
 - [laya-mcp sidecar](https://github.com/PerryLink/laya-mcp) (PyPI पैकेज `laya-mcp`, PerryLink द्वारा अनुरक्षित; Apache-2.0)
