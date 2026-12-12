@@ -7,13 +7,13 @@
 
 # dsh-laya
 
-Current release tag `v0.1.11` (this fix is `0.1.13`, not yet published; npm latest may lag at `0.1.10`).
+Current release tag `v0.1.11` (this fix is `0.1.14`, not yet published; npm latest may lag at `0.1.10`).
 
 **Turn yes/no, which-one, and how-much into one local forward pass — probabilities come back to the host, and the state never leaves this machine.**
 
 Laya's typed decisions (`noul`, `choice`, `score`) arrive in DeepSeek Harness as a first-class Cordis service, `ctx.laya`, plus two model-visible tools, `laya_ask` and `laya_plan`: it writes no prose, only labels, calibrated probabilities, and scale positions.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
@@ -308,7 +308,7 @@ Verified against the registration surface in `index.js` and `cordis.patch.yml`. 
 
 ## Ecosystem & quality
 
-- [npm package](https://www.npmjs.com/package/dsh-laya) (npm latest may lag this repository's `v0.1.11` tag; at review time npm served `0.1.10`, and `0.1.11` / `0.1.13` were not published — the npm page is authoritative)
+- [npm package](https://www.npmjs.com/package/dsh-laya) (npm latest may lag this repository's `v0.1.11` tag; at review time npm served `0.1.10`, and `0.1.11` / `0.1.14` were not published — the npm page is authoritative)
 - [dshfind plugin page](https://dshfind.com/plugins/PerryLink/dsh-laya) (installs and ranking; same source as the badge)
 - [Laya upstream](https://github.com/NandhaKishorM/laya) (the model weights and inference code; Apache-2.0)
 - [laya-mcp sidecar](https://github.com/PerryLink/laya-mcp) (the PyPI `laya-mcp` package, maintained by PerryLink; Apache-2.0)
