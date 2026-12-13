@@ -7,6 +7,12 @@
 - Docs: the five README version lines now match `package.json` (0.1.16). The Spanish, Portuguese and Hindi lines still declared the `v0.1.11` release tag and a not-yet-published fix, the Chinese and English lines named `v0.1.11` as the release tag while package.json was at 0.1.16; all five now state the current version and drop the stale tag/publication claims.
 - The README sync gate no longer hard-codes `'0.1.11'`: it reads `version` from `package.json`, so the required snippet tracks the package instead of pinning a stale tag. Docs only, no package bump.
 
+## [0.1.17] - 2026-12-13
+
+### Changed
+
+- Images: add a **real DSH Web UI screenshot** of the installed plugin — the Plugins → Installed detail page captured from an isolated `DSH_HOME` (`dsh plugin --profile web add`, then `dsh web`), showing the name, version and the `1 total · 1 running` component status; the plugin row mounts and reports Running without the Python sidecar (the model-backed tools were not exercised, and no tool output is faked). All five READMEs link `docs/assets/dsh-laya-plugins-card-2026-12-13.png`; the existing demo image keeps its illustrative-mockup label. `capture.json` and `screenshots.json` are added and record the real capture (command, selectors, assertions, SHA-256, blocked surfaces). No code/API change.
+
 ## [0.1.16] - 2026-12-13
 
 ### Changed

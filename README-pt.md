@@ -7,7 +7,7 @@
 
 # dsh-laya
 
-Versão atual `0.1.16` (o npm latest pode ficar atrás deste repositório; a página do npm é a fonte).
+Versão atual `0.1.17` (o npm latest pode ficar atrás deste repositório; a página do npm é a fonte).
 
 **Transforme sim/não, qual e quanto em uma única passagem local — as probabilidades voltam ao host e o estado não sai desta máquina.**
 
@@ -53,6 +53,12 @@ O endpoint padrão é `http://127.0.0.1:8787`: o estado não sai desta máquina.
 ![dsh-laya: mockup ilustrativo (saída real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-demo.gif)
 
 *Repetição animada de uma mockup ilustrativo (saída real renderizada) deste repositório (2026-11-21).*
+
+**Captura real da interface web do DSH** (capturada em 2026-12-13 com `dsh web` após instalar este pacote em um `DSH_HOME` isolado via `dsh plugin --profile web add`: a página de detalhes do plugin em Plugins → Installed, com o nome, a versão e o estado dos componentes `1 total · 1 running`):
+
+![dsh-laya captura real da interface web do DSH: página de detalhes do plugin em Plugins -> Installed, com o nome Laya, a versão v0.1.17 e o estado dos componentes 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-plugins-card-2026-12-13.png)
+
+*Esta imagem é uma captura real da interface web do DSH, não um render; a imagem anterior continua sendo um mockup ilustrativo.*
 
 </div>
 

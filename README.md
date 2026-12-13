@@ -7,7 +7,7 @@
 
 # dsh-laya
 
-当前版本 `0.1.16`（npm latest 可能落后于本仓库；以 npm 页面为准）。
+当前版本 `0.1.17`（npm latest 可能落后于本仓库；以 npm 页面为准）。
 
 **把「是/否、选哪个、打几分」变成一次本地前向传播——概率回到 Host，state 不出这台机器。**
 
@@ -57,6 +57,12 @@ Laya 是一个只回答有类型判断的模型：`noul` 给出「真」的概�
 ![dsh-laya 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-demo.gif)
 
 *示意动图（Illustrative mockup，2026-11-21 由真实命令输出渲染；不是真实截图）。*
+
+**真实 DSH Web UI 截图**（2026-12-13 在隔离的 `DSH_HOME` 中用 `dsh plugin --profile web add` 安装本包后由 `dsh web` 捕获：Plugins → Installed 插件详情页，显示名称、版本与组件状态 `1 total · 1 running`）：
+
+![dsh-laya 的真实 DSH Web UI 截图：Plugins → Installed 插件详情页，显示名称 Laya、版本 v0.1.17 与组件状态 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-plugins-card-2026-12-13.png)
+
+*本图是真实 DSH Web UI 截图，不是渲染图；上方旧图仍标注为 Illustrative mockup 示意渲染。*
 
 两块，因为 Laya 是 PyTorch，无法住在一个 Node 插件里。
 

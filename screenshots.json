@@ -1,0 +1,43 @@
+[
+  {
+    "path": "docs/assets/dsh-laya-plugins-card-2026-12-13.png",
+    "kind": "plugins-card",
+    "real": true,
+    "illustrative": false,
+    "surface": "DSH Web UI: sidebar Plugins -> Installed plugin card -> plugin detail page (name + version badge, rendered README, Components section)",
+    "alt": "dsh-laya real DSH Web UI screenshot: Plugins -> Installed plugin detail page showing the name Laya, version v0.1.17 and component status 1 total · 1 running",
+    "caption": "Real DSH Web UI screenshot (not a render): the Plugins -> Installed plugin detail page after installing the plugin into an isolated DSH_HOME; the header shows the name \"Laya\", version badge v0.1.17 and the package id, and the Components section reports \"1 total · 1 running\" (Running). The plugin row mounts without the Python sidecar; model-backed tool calls were not exercised.",
+    "captured_at": "2026-12-13T23:14:51+08:00",
+    "command": "DSH_HOME=<isolated mktemp dir> dsh plugin --profile web add <this repo>; DSH_HOME=<same> dsh web --no-open --port <port>; Playwright clicks Plugins -> Installed card -> detail page",
+    "selector": "button.CHBlSW_panelRow[hasText=\"Plugins\"] -> [data-plugin-package=\"dsh-laya\"] -> detail page scroll container (scrollTop 70); components count from [class*=\"sectionHead\"] [class*=\"sectionCount\"]",
+    "dsh_version": "0.3.0-rc.1",
+    "dsh_build": "0.3.0-rc.1-bb6cdc3-dirty",
+    "browser": "Chromium (Playwright 1.61.1), headless, --no-sandbox, 1440x900 @1x",
+    "viewport": "1440x900",
+    "display_name": "Laya",
+    "version_displayed": "v0.1.17",
+    "package_version": "0.1.17",
+    "components": "1 total · 1 running",
+    "assertions": {
+      "installed_card_present": true,
+      "detail_page_opened": true,
+      "name_matches_card": true,
+      "version_badge": "v0.1.17",
+      "components": "1 total · 1 running",
+      "components_all_running": true,
+      "component_row_status": "Running",
+      "png_1440x900": true,
+      "png_bytes_le_400k": true,
+      "page_errors": []
+    },
+    "blocked_surfaces": [
+      {
+        "surface": "model-backed tool cards (laya_ask / laya_plan)",
+        "status": "blocked",
+        "reason": "requires the laya-mcp Python sidecar on 127.0.0.1:8787 with PyTorch and the Laya model weights; not installed in this environment, so no tool call was exercised and no tool output was fabricated."
+      }
+    ],
+    "image_sha256": "5c9956320efd67ae93126c032afa2e250ee206123b1f0779e725f6ac279183ec",
+    "image_bytes": 95317
+  }
+]

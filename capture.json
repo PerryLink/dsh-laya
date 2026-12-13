@@ -1,0 +1,70 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-laya",
+  "illustrative": true,
+  "illustrativeNote": "The pre-existing generated artwork (demo gif / hero / flow / evidence images) under docs/assets remains illustrative. The realCaptures entry below is a REAL screenshot of the DeepSeek Harness Web UI Plugins detail page of this installed plugin.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-laya-plugins-card-2026-12-13.png",
+      "kind": "plugins-card",
+      "real": true,
+      "illustrative": false,
+      "surface": "DSH Web UI: sidebar Plugins -> Installed plugin card -> plugin detail page (name + version badge, rendered README, Components section)",
+      "captured_at": "2026-12-13T23:14:51+08:00",
+      "host": {
+        "dsh_version": "0.3.0-rc.1",
+        "dsh_build": "0.3.0-rc.1-bb6cdc3-dirty",
+        "cli": "host checkout CLI: node --import tsx/esm apps/cli/src/bin.ts (read-only checkout /home/yy/deepseek-harness)",
+        "browser": "Chromium (Playwright 1.61.1) headless, --no-sandbox",
+        "viewport": "1440x900",
+        "device_scale_factor": 1
+      },
+      "install": {
+        "command": "DSH_HOME=<isolated mktemp dir> node --import tsx/esm apps/cli/src/bin.ts plugin --profile web add /mnt/d/Projects/dsh/plugins/dsh-laya",
+        "flavor": "local path (pnpm link:) — the profile links this checkout; no registry download of the plugin itself",
+        "profile": "web",
+        "isolation": "fresh mktemp -d /tmp/dd-* DSH_HOME per repo; the root ~/.dsh is never written; the capture token is read from the server log and never echoed"
+      },
+      "serve": {
+        "command": "DSH_HOME=<same isolated dir> node --import tsx/esm apps/cli/src/bin.ts web --no-open --port <port>"
+      },
+      "capture": {
+        "url": "http://127.0.0.1:<port>/?token=<redacted>",
+        "selector_path": [
+          "button.CHBlSW_panelRow (text \"Plugins\")",
+          "[data-plugin-package=\"dsh-laya\"]",
+          "detail page scroll container (div[overflow-y:auto], scrolled 70px)",
+          "[class*=\"sectionHead\"] [class*=\"sectionCount\"] (Components: \"1 total · 1 running\")"
+        ],
+        "screenshot": "docs/assets/dsh-laya-plugins-card-2026-12-13.png",
+        "screenshot_sha256": "5c9956320efd67ae93126c032afa2e250ee206123b1f0779e725f6ac279183ec"
+      },
+      "assertions": {
+        "installed_card_present": true,
+        "detail_page_opened": true,
+        "display_name": "Laya",
+        "version_badge": "v0.1.17",
+        "package_version": "0.1.17",
+        "components": "1 total · 1 running",
+        "current_version_text": "Current version | 0.1.17",
+        "components_total": 1,
+        "components_running": 1,
+        "component_row_status": "Running",
+        "name_and_components_visible_in_frame": true,
+        "png": "1440x900",
+        "png_bytes": 95317,
+        "page_errors": []
+      },
+      "blockedSurfaces": [
+        {
+          "surface": "model-backed tool cards (laya_ask / laya_plan)",
+          "status": "blocked",
+          "reason": "requires the laya-mcp Python sidecar on 127.0.0.1:8787 with PyTorch and the Laya model weights; not installed in this environment, so no tool call was exercised and no tool output was fabricated."
+        }
+      ],
+      "screenshots": [
+        "docs/assets/dsh-laya-plugins-card-2026-12-13.png"
+      ]
+    }
+  ]
+}

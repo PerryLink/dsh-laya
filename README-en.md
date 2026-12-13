@@ -7,7 +7,7 @@
 
 # dsh-laya
 
-Current version `0.1.16` (npm latest may lag behind this repository; the npm page is authoritative).
+Current version `0.1.17` (npm latest may lag behind this repository; the npm page is authoritative).
 
 **Turn yes/no, which-one, and how-much into one local forward pass — probabilities come back to the host, and the state never leaves this machine.**
 
@@ -57,6 +57,12 @@ The default endpoint is `http://127.0.0.1:8787`: the state does not leave this m
 ![dsh-laya: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-demo.gif)
 
 *Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot). (2026-11-21).*
+
+**Real DSH Web UI screenshot** (captured on 2026-12-13 with `dsh web` after installing this package into an isolated `DSH_HOME` via `dsh plugin --profile web add`: the Plugins → Installed plugin detail page, showing the name, version and component status `1 total · 1 running`):
+
+![dsh-laya real DSH Web UI screenshot: Plugins -> Installed plugin detail page showing the name Laya, version v0.1.17 and component status 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-plugins-card-2026-12-13.png)
+
+*This image is a real DSH Web UI screenshot, not a render; the older image above remains an illustrative mockup.*
 
 Two pieces, because Laya is PyTorch and cannot live inside a Node plugin.
 
