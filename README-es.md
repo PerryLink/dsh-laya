@@ -7,7 +7,7 @@
 
 # dsh-laya
 
-Versión actual: tag `v0.1.11` del repositorio (la corrección `0.1.16` aún no está publicada; npm latest puede quedarse en `0.1.10`).
+Versión actual `0.1.16` (npm latest puede quedarse atrás de este repositorio; la página de npm es la fuente).
 
 **Convierte sí/no, cuál y cuánto en un único pase local hacia delante: las probabilidades vuelven al host y el estado no sale de esta máquina.**
 
@@ -300,7 +300,7 @@ Verificado contra la superficie de registro de `index.js` y `cordis.patch.yml`. 
 
 | Dimensión | Estado |
 |---|---|
-| Harness | Verificado contra `dsh-v0.2.3-alpha.4` (tag del repositorio `v0.1.11`); `engines.dsh` es `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0` |
+| Harness | Verificado contra `dsh-v0.2.3-alpha.4`; `engines.dsh` es `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` (CI ejecuta Node 22 y 24) |
 | Plataformas | Donde corra DSH, más un sidecar local de Python (PyTorch); verificado en una RTX 5060 con CUDA, y la caída a CPU se informa como `degraded` |
 | Modelo | Un checkpoint de Laya (`noul` / `choice` / `score`); no es un modelo generativo y no escribe texto, código ni comandos |
@@ -308,7 +308,7 @@ Verificado contra la superficie de registro de `index.js` y `cordis.patch.yml`. 
 
 ## Ecosistema y calidad
 
-- [Paquete npm](https://www.npmjs.com/package/dsh-laya) (npm latest puede quedarse atrás del tag `v0.1.11` del repositorio; en esta revisión npm servía `0.1.10` y `0.1.11` / `0.1.14` no estaban publicadas — la página de npm es la fuente)
+- [Paquete npm](https://www.npmjs.com/package/dsh-laya) (npm latest puede quedarse atrás de este repositorio; la página de npm es la fuente)
 - [Página en dshfind](https://dshfind.com/plugins/PerryLink/dsh-laya) (instalaciones y ranking; misma fuente que la insignia)
 - [Upstream de Laya](https://github.com/NandhaKishorM/laya) (los pesos del modelo y el código de inferencia; Apache-2.0)
 - [sidecar laya-mcp](https://github.com/PerryLink/laya-mcp) (el paquete `laya-mcp` de PyPI, mantenido por PerryLink; Apache-2.0)

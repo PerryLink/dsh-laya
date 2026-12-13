@@ -7,7 +7,7 @@
 
 # dsh-laya
 
-Versão atual: tag `v0.1.11` do repositório (a correção `0.1.16` ainda não foi publicada; npm latest pode ficar em `0.1.10`).
+Versão atual `0.1.16` (o npm latest pode ficar atrás deste repositório; a página do npm é a fonte).
 
 **Transforme sim/não, qual e quanto em uma única passagem local — as probabilidades voltam ao host e o estado não sai desta máquina.**
 
@@ -300,7 +300,7 @@ Verificado contra a superfície de registro em `index.js` e `cordis.patch.yml`. 
 
 | Dimensão | Estado |
 |---|---|
-| Harness | Verificado contra `dsh-v0.2.3-alpha.4` (tag do repositório `v0.1.11`); `engines.dsh` é `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0` |
+| Harness | Verificado contra `dsh-v0.2.3-alpha.4`; `engines.dsh` é `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` (a CI roda Node 22 e 24) |
 | Plataformas | Onde o DSH rodar, mais um sidecar local de Python (PyTorch); verificado em uma RTX 5060 com CUDA, e a queda para CPU é reportada como `degraded` |
 | Modelo | Um checkpoint do Laya (`noul` / `choice` / `score`); não é um modelo generativo e não escreve texto, código ou comandos |
@@ -308,7 +308,7 @@ Verificado contra a superfície de registro em `index.js` e `cordis.patch.yml`. 
 
 ## Ecossistema e qualidade
 
-- [Pacote npm](https://www.npmjs.com/package/dsh-laya) (npm latest pode ficar atrás da tag `v0.1.11` do repositório; nesta revisão o npm servia `0.1.10` e `0.1.11` / `0.1.14` não estavam publicadas — a página do npm é a fonte)
+- [Pacote npm](https://www.npmjs.com/package/dsh-laya) (o npm latest pode ficar atrás deste repositório; a página do npm é a fonte)
 - [Página no dshfind](https://dshfind.com/plugins/PerryLink/dsh-laya) (instalações e ranking; mesma fonte do selo)
 - [Upstream do Laya](https://github.com/NandhaKishorM/laya) (os pesos do modelo e o código de inferência; Apache-2.0)
 - [sidecar laya-mcp](https://github.com/PerryLink/laya-mcp) (o pacote `laya-mcp` do PyPI, mantido por PerryLink; Apache-2.0)

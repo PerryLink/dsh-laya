@@ -7,12 +7,14 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
+const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'))
 const FILES = ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md']
 const INSTALL_COMMAND = 'dsh plugin --profile <profile> add dsh-laya'
 // Facts every translation must state verbatim: the declared host range and the
-// repository tag the release notes name. The stale 0.1.8/0.1.9 claims must not
+// current package version (read from package.json so the gate cannot pin a
+// version the package no longer has). The stale 0.1.8/0.1.9 claims must not
 // come back (the reviewed READMEs carried them in eight places).
-const REQUIRED_SNIPPETS = ['>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0', '0.1.11']
+const REQUIRED_SNIPPETS = ['>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0', pkg.version]
 const FORBIDDEN_SNIPPETS = ['0.1.9', '0.1.8']
 
 const failures = []
@@ -91,4 +93,4 @@ if (failures.length > 0) {
   for (const failure of failures) console.error(`  - ${failure}`)
   process.exit(1)
 }
-console.log(`readme-sync: all ${FILES.length} READMEs share ${expectedSections} sections, the install command, ${expectedKeys.length} config keys, the declared host range, and the v0.1.11 repository tag`)
+console.log(`readme-sync: all ${FILES.length} READMEs share ${expectedSections} sections, the install command, ${expectedKeys.length} config keys, the declared host range, and the current package version (${pkg.version})`)

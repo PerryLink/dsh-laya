@@ -7,7 +7,7 @@
 
 # dsh-laya
 
-Current release tag `v0.1.11` (this fix is `0.1.14`, not yet published; npm latest may lag at `0.1.10`).
+Current version `0.1.16` (npm latest may lag behind this repository; the npm page is authoritative).
 
 **Turn yes/no, which-one, and how-much into one local forward pass — probabilities come back to the host, and the state never leaves this machine.**
 
@@ -300,7 +300,7 @@ Verified against the registration surface in `index.js` and `cordis.patch.yml`. 
 
 | Surface | Status |
 |---|---|
-| Harness | Verified against `dsh-v0.2.3-alpha.4` (repository tag `v0.1.11`); `engines.dsh` is `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0` |
+| Harness | Verified against `dsh-v0.2.3-alpha.4`; `engines.dsh` is `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` (CI runs Node 22 and 24) |
 | Platforms | Anywhere DSH runs, plus a local Python sidecar (PyTorch); verified on an RTX 5060 with CUDA, and a CPU fallback is reported as `degraded` |
 | Model | A Laya checkpoint (`noul` / `choice` / `score`); not a generative model, and it cannot write text, code, or commands |
@@ -308,7 +308,7 @@ Verified against the registration surface in `index.js` and `cordis.patch.yml`. 
 
 ## Ecosystem & quality
 
-- [npm package](https://www.npmjs.com/package/dsh-laya) (npm latest may lag this repository's `v0.1.11` tag; at review time npm served `0.1.10`, and `0.1.11` / `0.1.14` were not published — the npm page is authoritative)
+- [npm package](https://www.npmjs.com/package/dsh-laya) (npm latest may lag behind this repository; the npm page is authoritative)
 - [dshfind plugin page](https://dshfind.com/plugins/PerryLink/dsh-laya) (installs and ranking; same source as the badge)
 - [Laya upstream](https://github.com/NandhaKishorM/laya) (the model weights and inference code; Apache-2.0)
 - [laya-mcp sidecar](https://github.com/PerryLink/laya-mcp) (the PyPI `laya-mcp` package, maintained by PerryLink; Apache-2.0)
