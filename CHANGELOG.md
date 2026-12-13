@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.15] - 2026-12-13
+
+### Changed
+
+- README language filenames switched from `README.<lang>.md` to `README-<lang>.md` so the npm package page selects `README.md` (npm takes the alphabetically last `README*` file). Five-language switch links, `package.json#files`, and packaging checks were updated accordingly. No code/API change.
+
 ## [0.1.14] - 2026-12-12
 
 - Compatibility: verify against DeepSeek Harness 0.3.0-rc.1 and refresh the five-language README verification stamps; declared ranges are aligned to 0.3.0-rc.1 (engines.dsh/peers only gain >=0.3.0-0 <0.4.0-0 where the previous range did not already admit it).
@@ -38,7 +44,7 @@
   `sidecar_unreachable` with no sidecar, and checks disposal unregisters
   everything. CI installs dependencies and runs it.
 - **The README sync gate covers all five languages** (it previously checked only
-  `README.md` and `README.en.md`) and rejects the stale 0.1.8/0.1.9 version
+  `README.md` and `README-en.md`) and rejects the stale 0.1.8/0.1.9 version
   claims and a missing `engines.dsh` range.
 - **`@deepseek-ai/dsh-tools` is declared as a peer.** `index.js` imports it
   directly; a bare profile previously failed with `ERR_MODULE_NOT_FOUND`.

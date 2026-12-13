@@ -1,6 +1,6 @@
 {
   "name": "dsh-laya",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "description": "Laya typed decisions (noul / choice / score) as a first-class Cordis service and model-visible tools for DeepSeek Harness.",
   "keywords": [
     "dsh-plugin",
@@ -30,10 +30,10 @@
     "SKILL.md",
     "cordis.patch.yml",
     "README.md",
-    "README.en.md",
-    "README.es.md",
-    "README.pt.md",
-    "README.hi.md",
+    "README-en.md",
+    "README-es.md",
+    "README-pt.md",
+    "README-hi.md",
     "docs/assets/*",
     "LICENSE",
     "locale/*.json",

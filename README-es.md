@@ -7,7 +7,7 @@
 
 # dsh-laya
 
-Versión actual: tag `v0.1.11` del repositorio (la corrección `0.1.14` aún no está publicada; npm latest puede quedarse en `0.1.10`).
+Versión actual: tag `v0.1.11` del repositorio (la corrección `0.1.15` aún no está publicada; npm latest puede quedarse en `0.1.10`).
 
 **Convierte sí/no, cuál y cuánto en un único pase local hacia delante: las probabilidades vuelven al host y el estado no sale de esta máquina.**
 
@@ -15,7 +15,7 @@ Las decisiones tipadas de Laya (`noul`, `choice`, `score`) llegan a DeepSeek Har
 
 Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
-[Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
+[Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
 [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.0%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
