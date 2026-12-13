@@ -54,9 +54,9 @@ The default endpoint is `http://127.0.0.1:8787`: the state does not leave this m
 
 ## Three-step setup
 
-![dsh-laya: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-demo.gif)
+![dsh-laya: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-demo.gif)
 
-*Animated replay of a real run in this repository (2026-11-21).*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot). (2026-11-21).*
 
 Two pieces, because Laya is PyTorch and cannot live inside a Node plugin.
 

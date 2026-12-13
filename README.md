@@ -54,9 +54,9 @@ Laya 是一个只回答有类型判断的模型：`noul` 给出「真」的概�
 
 ## 三步上手
 
-![dsh-laya 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-demo.gif)
+![dsh-laya 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-demo.gif)
 
-*本仓库真实运行的动图回放（2026-11-21）。*
+*示意动图（Illustrative mockup，2026-11-21 由真实命令输出渲染；不是真实截图）。*
 
 两块，因为 Laya 是 PyTorch，无法住在一个 Node 插件里。
 

@@ -7,7 +7,7 @@
 
 # dsh-laya
 
-Versión actual: tag `v0.1.11` del repositorio (la corrección `0.1.15` aún no está publicada; npm latest puede quedarse en `0.1.10`).
+Versión actual: tag `v0.1.11` del repositorio (la corrección `0.1.16` aún no está publicada; npm latest puede quedarse en `0.1.10`).
 
 **Convierte sí/no, cuál y cuánto en un único pase local hacia delante: las probabilidades vuelven al host y el estado no sale de esta máquina.**
 
@@ -50,9 +50,9 @@ El endpoint por defecto es `http://127.0.0.1:8787`: el estado no sale de esta m�
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-flow-v5-light.svg" width="100%" alt="Estructura de dsh-laya: el Host y el sidecar de Python a ambos lados de un límite de loopback. Arriba, laya_plan cruza a /plan para la aritmética de presupuesto sin pase hacia delante; abajo, laya_ask cruza a /ask para un pase hacia delante y se abre en tres salidas tipadas: probabilidad noul con su banda, una etiqueta choice y una posición en la escala score. Por defecto es 127.0.0.1:8787, así que state STAYS LOCAL.">
 </picture>
 
-![dsh-laya: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-demo.gif)
+![dsh-laya: mockup ilustrativo (salida real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-demo.gif)
 
-*Repetición animada de una ejecución real de este repositorio (2026-11-21).*
+*Repetición animada de una mockup ilustrativo (salida real renderizada) de este repositorio (2026-11-21).*
 
 </div>
 
