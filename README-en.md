@@ -7,7 +7,7 @@
 
 # dsh-laya
 
-Current version `0.1.19` (npm latest may lag behind this repository; the npm page is authoritative).
+Current version `0.1.20` (npm latest may lag behind this repository; the npm page is authoritative).
 
 **Turn yes/no, which-one, and how-much into one local forward pass — probabilities come back to the host, and the state never leaves this machine.**
 

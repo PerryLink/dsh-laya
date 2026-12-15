@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.20] - 2026-12-15
+
+### Fixed
+
+- Docs/assets: refresh the hero and flow-v5 diagrams to v0.1.20 and update the five README current-version lines; the asset generator now reads package.json. No API change.
+
 ## [0.1.19] - 2026-12-15
 
 ### Fixed
