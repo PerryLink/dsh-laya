@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.19] - 2026-12-15
+
+### Fixed
+
+- CI: remove the hard-coded pnpm version from `pnpm/action-setup@v4` in `.github/workflows/ci.yml`; the action now reads `packageManager` (`pnpm@11.28.5`) from `package.json`, so matrix jobs no longer fail with `Multiple versions of pnpm specified`. Release bump 0.1.19; README current-version lines updated. No API change.
+
 ## [0.1.18] - 2026-12-15
 
 ### Fixed
