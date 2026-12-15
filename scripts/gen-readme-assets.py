@@ -19,6 +19,7 @@ Needs: Pillow with a CJK font (msyh.ttc) and Consolas (consola.ttf).
 """
 from __future__ import annotations
 
+import json
 import math
 import os
 import sys
@@ -27,6 +28,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "assets")
+with open(os.path.join(ROOT, "package.json"), encoding="utf-8") as _fh:
+    PACKAGE_VERSION = json.load(_fh)["version"]
 
 # --------------------------------------------------------------------------- #
 # canvas / palette
@@ -378,7 +381,7 @@ def hero(lang: str, skin: str) -> Image.Image:
     foot_font = fnt("reg", 18)
     text(draw, 92, 552, c["footer"], foot_font, rgb(s["muted"]))
     ver_font = fnt("mono", 17)
-    text(draw, 720, 551, "v0.1.8", ver_font, rgb(s["muted"]), anchor="rs")
+    text(draw, 720, 551, f"v{PACKAGE_VERSION}", ver_font, rgb(s["muted"]), anchor="rs")
 
     # ---- right instrument -------------------------------------------------
     px, py, pw, ph = 788, 40, 572, 492
@@ -593,7 +596,7 @@ def flow_svg(skin: str) -> str:
     out.append(T(44, 80,
                  'Two surfaces, two routes, one boundary: budget preflight above; one forward pass below; three typed exits.',
                  16, body))
-    out.append(T(1056, 50, 'v0.1.8 · DSH plugin', 14, muted, mono=True, anchor='end'))
+    out.append(T(1056, 50, f'v{PACKAGE_VERSION} · DSH plugin', 14, muted, mono=True, anchor='end'))
     out.append(f'<line x1="44" y1="100" x2="1056" y2="100" stroke="{line}" stroke-width="1.4"/>')
 
     # host panel
