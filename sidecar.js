@@ -21,7 +21,7 @@
  */
 
 import { spawn } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { accessSync, constants as fsConstants, existsSync } from 'node:fs'
 
 /** Extensions Windows will execute through a shell, in PATHEXT order. */
 const DEFAULT_PATHEXT = '.COM;.EXE;.BAT;.CMD'
@@ -51,7 +51,7 @@ export const needsShell = (command, platform = process.platform) =>
  * (where a drive letter's `:` is a path separator, not a PATH separator).
  */
 export const resolveCommand = (command, options = {}) => {
-  const { env = process.env, platform = process.platform, exists = existsSync } = options
+  const { env = process.env, platform = process.platform, exists = existsSync, isExecutable } = options
 
   if (typeof command !== 'string' || command.trim() === '') return null
 
@@ -72,7 +72,19 @@ export const resolveCommand = (command, options = {}) => {
   for (const directory of directories) {
     for (const extension of extensions) {
       const candidate = `${directory.replace(/[\\/]+$/, '')}${joiner}${command}${extension}`
-      if (exists(candidate)) return candidate
+      if (!exists(candidate)) continue
+      if (isExecutable !== undefined) {
+        if (!isExecutable(candidate)) continue
+      } else if (platform !== 'win32' && options.exists === undefined) {
+        // Real PATH lookup only: an injected exists() in tests describes a
+        // synthetic filesystem, so checking access() here would contradict it.
+        try {
+          accessSync(candidate, fsConstants.X_OK)
+        } catch {
+          continue
+        }
+      }
+      return candidate
     }
   }
   return null
@@ -121,9 +133,13 @@ export const startSidecar = (command, args = [], options = {}) => {
   const plan = planSpawn(command, args, options)
   if (!plan.ok) return { ok: false, reason: plan.reason }
 
+  const platform = options.platform ?? process.platform
   const child = spawn(plan.file, plan.argv, {
     stdio: ['ignore', 'pipe', 'pipe'],
     windowsHide: true,
+    // A POSIX process group lets stop() take the whole tree (the sidecar and
+    // any wrapper/children it spawned) down together, not just the first pid.
+    detached: platform !== 'win32',
     cwd: options.cwd,
     env: options.env ?? process.env,
   })
@@ -174,11 +190,37 @@ export const startSidecar = (command, args = [], options = {}) => {
       child.on('exit', (code, signal) => handler(code, signal))
     },
     stop() {
-      try {
-        child.kill()
-      } catch {
-        /* already gone */
-      }
+      killProcessTree(child.pid, platform)
     },
+  }
+}
+
+/**
+ * Terminate one process and everything below it. POSIX uses the process group
+ * created by the detached spawn; Windows asks taskkill for the tree. Exported
+ * so the platform behavior is unit-testable without launching real children.
+ * @param pid - the direct child pid, when the spawn produced one.
+ * @param platform - platform to use.
+ * @param deps - injectable kill/spawn for tests.
+ * @returns whether a kill was dispatched.
+ */
+export function killProcessTree(pid, platform = process.platform, deps = {}) {
+  if (!Number.isInteger(pid) || pid <= 0) return false
+  const kill = deps.kill ?? ((target, signal) => process.kill(target, signal))
+  const spawnFn = deps.spawn ?? spawn
+  if (platform === 'win32') {
+    try {
+      const killer = spawnFn('taskkill', ['/pid', String(pid), '/t', '/f'], { stdio: 'ignore', windowsHide: true })
+      killer?.on?.('error', () => { try { kill(pid, 'SIGTERM') } catch { /* already gone */ } })
+      return true
+    } catch {
+      try { kill(pid, 'SIGTERM'); return true } catch { return false }
+    }
+  }
+  try {
+    kill(-pid, 'SIGTERM')
+    return true
+  } catch {
+    try { kill(pid, 'SIGTERM'); return true } catch { return false }
   }
 }

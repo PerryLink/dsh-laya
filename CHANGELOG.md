@@ -2,8 +2,11 @@
 
 ## [Unreleased]
 
+## [0.1.18] - 2026-12-15
+
 ### Fixed
 
+- Audit follow-ups: logLevel validation, executable PATH check, documentation and compatibility statements aligned with the DSH 0.3.x line.
 - Docs: the five README version lines now match `package.json` (0.1.16). The Spanish, Portuguese and Hindi lines still declared the `v0.1.11` release tag and a not-yet-published fix, the Chinese and English lines named `v0.1.11` as the release tag while package.json was at 0.1.16; all five now state the current version and drop the stale tag/publication claims.
 - The README sync gate no longer hard-codes `'0.1.11'`: it reads `version` from `package.json`, so the required snippet tracks the package instead of pinning a stale tag. Docs only, no package bump.
 

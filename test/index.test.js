@@ -185,3 +185,8 @@ test('an unreachable sidecar keeps the tools registered and fails as sidecar_unr
     (error) => error.code === 'sidecar_unreachable' && /laya-mcp serve/u.test(error.message),
   )
 })
+
+test('Config rejects prototype-chain log levels', () => {
+  const result = layaPlugin.Config['~standard'].validate({ logLevel: 'toString' })
+  assert.ok(Array.isArray(result.issues) && result.issues.some((issue) => issue.path?.includes('logLevel')))
+})

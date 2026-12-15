@@ -7,7 +7,7 @@
 
 # dsh-laya
 
-Versão atual `0.1.17` (o npm latest pode ficar atrás deste repositório; a página do npm é a fonte).
+Versão atual `0.1.18` (o npm latest pode ficar atrás deste repositório; a página do npm é a fonte).
 
 **Transforme sim/não, qual e quanto em uma única passagem local — as probabilidades voltam ao host e o estado não sai desta máquina.**
 
@@ -306,7 +306,7 @@ Verificado contra a superfície de registro em `index.js` e `cordis.patch.yml`. 
 
 | Dimensão | Estado |
 |---|---|
-| Harness | Verificado contra `dsh-v0.2.3-alpha.4`; `engines.dsh` é `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0` |
+| Harness | Verificado contra `dsh-v0.3.0-rc.1`; `engines.dsh` é `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` (a CI roda Node 22 e 24) |
 | Plataformas | Onde o DSH rodar, mais um sidecar local de Python (PyTorch); verificado em uma RTX 5060 com CUDA, e a queda para CPU é reportada como `degraded` |
 | Modelo | Um checkpoint do Laya (`noul` / `choice` / `score`); não é um modelo generativo e não escreve texto, código ou comandos |

@@ -131,7 +131,7 @@ export const Config = {
           ],
         }
       }
-      if (!(config.logLevel in LEVELS)) {
+      if (!Object.hasOwn(LEVELS, config.logLevel)) {
         return {
           issues: [
             { message: `logLevel must be one of ${Object.keys(LEVELS).join(', ')}`, path: ['logLevel'] },

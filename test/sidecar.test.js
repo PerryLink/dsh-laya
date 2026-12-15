@@ -17,7 +17,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 
-import { needsShell, resolveCommand, planSpawn } from '../sidecar.js'
+import { needsShell, resolveCommand, planSpawn, killProcessTree } from '../sidecar.js'
 
 /** A stand-in filesystem: `exists` answers true for exactly these paths. */
 const fakeFs = (present, { caseInsensitive = false } = {}) => (candidate) =>
@@ -89,6 +89,18 @@ test('an empty or missing PATH resolves to nothing rather than throwing', () => 
   assert.equal(resolveCommand(null, { env: { PATH: '/usr/bin' }, platform: 'linux', exists: never }), null)
 })
 
+test('a POSIX PATH match must be executable when the lookup is not synthetic', () => {
+  const env = { PATH: '/bin' }
+  assert.equal(
+    resolveCommand('tool', { env, platform: 'linux', exists: () => true, isExecutable: () => false }),
+    null,
+  )
+  assert.equal(
+    resolveCommand('tool', { env, platform: 'linux', exists: () => true, isExecutable: () => true }),
+    '/bin/tool',
+  )
+})
+
 test('planSpawn wraps a batch shim in cmd.exe /c', () => {
   const env = { PATH: 'C:\\tools', PATHEXT: '.CMD' }
   const exists = windowsFs(['C:\\tools\\laya-mcp.cmd'])
@@ -123,4 +135,34 @@ test('a missing command fails with advice, not an ENOENT', () => {
   // The reason has to name the knobs, or the operator has nowhere to go.
   assert.match(plan.reason, /spawnCommand/)
   assert.match(plan.reason, /lifecycle/)
+})
+
+test('killProcessTree signals the whole POSIX process group, with a pid fallback', () => {
+  const calls = []
+  const ok = killProcessTree(4242, 'linux', { kill: (target, signal) => { calls.push([target, signal]) } })
+  assert.equal(ok, true)
+  assert.deepEqual(calls, [[-4242, 'SIGTERM']])
+
+  const fallback = []
+  killProcessTree(4242, 'linux', {
+    kill: (target, signal) => {
+      if (target < 0) throw new Error('ESRCH')
+      fallback.push([target, signal])
+    },
+  })
+  assert.deepEqual(fallback, [[4242, 'SIGTERM']])
+})
+
+test('killProcessTree uses taskkill /t /f on Windows', () => {
+  const spawned = []
+  const ok = killProcessTree(5150, 'win32', {
+    kill: () => {},
+    spawn: (file, args, options) => {
+      spawned.push({ file, args, options })
+      return { on: () => {} }
+    },
+  })
+  assert.equal(ok, true)
+  assert.equal(spawned[0]?.file, 'taskkill')
+  assert.deepEqual(spawned[0]?.args, ['/pid', '5150', '/t', '/f'])
 })

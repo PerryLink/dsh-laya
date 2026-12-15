@@ -7,7 +7,7 @@
 
 # dsh-laya
 
-Current version `0.1.17` (npm latest may lag behind this repository; the npm page is authoritative).
+Current version `0.1.18` (npm latest may lag behind this repository; the npm page is authoritative).
 
 **Turn yes/no, which-one, and how-much into one local forward pass — probabilities come back to the host, and the state never leaves this machine.**
 
@@ -306,7 +306,7 @@ Verified against the registration surface in `index.js` and `cordis.patch.yml`. 
 
 | Surface | Status |
 |---|---|
-| Harness | Verified against `dsh-v0.2.3-alpha.4`; `engines.dsh` is `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0` |
+| Harness | Verified against `dsh-v0.3.0-rc.1`; `engines.dsh` is `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` (CI runs Node 22 and 24) |
 | Platforms | Anywhere DSH runs, plus a local Python sidecar (PyTorch); verified on an RTX 5060 with CUDA, and a CPU fallback is reported as `degraded` |
 | Model | A Laya checkpoint (`noul` / `choice` / `score`); not a generative model, and it cannot write text, code, or commands |
