@@ -7,13 +7,13 @@
 
 # dsh-laya
 
-Current version `0.1.20` (npm latest may lag behind this repository; the npm page is authoritative).
+Current version `0.1.21` (npm latest may lag behind this repository; the npm page is authoritative).
 
 **Turn yes/no, which-one, and how-much into one local forward pass — probabilities come back to the host, and the state never leaves this machine.**
 
 Laya's typed decisions (`noul`, `choice`, `score`) arrive in DeepSeek Harness as a first-class Cordis service, `ctx.laya`, plus two model-visible tools, `laya_ask` and `laya_plan`: it writes no prose, only labels, calibrated probabilities, and scale positions.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -306,7 +306,7 @@ Verified against the registration surface in `index.js` and `cordis.patch.yml`. 
 
 | Surface | Status |
 |---|---|
-| Harness | Verified against `dsh-v0.3.0-rc.1`; `engines.dsh` is `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0` |
+| Harness | Verified against `dsh-v0.3.0-rc.4`; `engines.dsh` is `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` (CI runs Node 22 and 24) |
 | Platforms | Anywhere DSH runs, plus a local Python sidecar (PyTorch); verified on an RTX 5060 with CUDA, and a CPU fallback is reported as `degraded` |
 | Model | A Laya checkpoint (`noul` / `choice` / `score`); not a generative model, and it cannot write text, code, or commands |

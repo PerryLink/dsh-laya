@@ -7,13 +7,13 @@
 
 # dsh-laya
 
-当前版本 `0.1.20`（npm latest 可能落后于本仓库；以 npm 页面为准）。
+当前版本 `0.1.21`（npm latest 可能落后于本仓库；以 npm 页面为准）。
 
 **把「是/否、选哪个、打几分」变成一次本地前向传播——概率回到 Host，state 不出这台机器。**
 
 Laya 的有类型决策（`noul`、`choice`、`score`）以一等 Cordis 服务 `ctx.laya` 与两个模型可见工具 `laya_ask` / `laya_plan` 接入 DeepSeek Harness：它不写散文，只回标签、标定过的概率与刻度位置。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -306,7 +306,7 @@ profile patch 覆盖示例：
 
 | 维度 | 状态 |
 |---|---|
-| Harness | 已在 `dsh-v0.3.0-rc.1` 上核验；`engines.dsh` 为 `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0` |
+| Harness | 已在 `dsh-v0.3.0-rc.4` 上核验；`engines.dsh` 为 `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0`（CI 在 Node 22 与 24 上跑） |
 | 平台 | 任何 DSH 可运行处，外加一个本机 Python sidecar（PyTorch）；已在 RTX 5060 / CUDA 上验证，CPU 回退会被报告为 `degraded` |
 | 模型 | Laya checkpoint（`noul` / `choice` / `score`）；不是生成模型，不支持写文本、代码或命令 |
