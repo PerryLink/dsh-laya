@@ -7,7 +7,7 @@
 
 # dsh-laya
 
-Versão atual `0.1.22` (o npm latest pode ficar atrás deste repositório; a página do npm é a fonte).
+Versão atual `0.1.23` (o npm latest pode ficar atrás deste repositório; a página do npm é a fonte).
 
 **Transforme sim/não, qual e quanto em uma única passagem local — as probabilidades voltam ao host e o estado não sai desta máquina.**
 
