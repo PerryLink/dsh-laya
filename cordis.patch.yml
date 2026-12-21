@@ -11,7 +11,7 @@
 # rather than failing at the first tool call, which is where a silent
 # misconfiguration usually surfaces.
 - insert:
-    - id: laya
+    - id: perrylink-laya
       name: 'dsh-laya'
       config:
         # Where `laya-mcp serve` is listening. Loopback by default: the sidecar
