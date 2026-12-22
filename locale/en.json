@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Laya",
-    "description": "Turn yes/no, which-one, and how-much into one local forward pass — probabilities come back to the host, and the state never leaves this machine."
+    "description": "Expose Laya typed decisions (noul / choice / score) as a first-class Cordis service and model tools for DeepSeek Harness, returning calibrated probabilities and labels from a local loopback sidecar.",
+    "detail": "README-en.md"
   }
 }

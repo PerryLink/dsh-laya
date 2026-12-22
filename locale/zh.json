@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Laya 决策引擎",
-    "description": "把「是/否、选哪个、打几分」变成一次本地前向传播——概率回到 Host，state 不出这台机器。"
+    "description": "将 Laya 有类型决策原语（noul / choice / score）作为一等 Cordis 服务与模型工具接入 DeepSeek Harness，通过本机回环 sidecar 返回标定概率与标签。",
+    "detail": "README.md"
   }
 }

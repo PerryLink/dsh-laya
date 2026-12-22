@@ -34,6 +34,7 @@
     "README-es.md",
     "README-pt.md",
     "README-hi.md",
+    "docs/*.md",
     "docs/assets/*",
     "LICENSE",
     "locale/*.json",

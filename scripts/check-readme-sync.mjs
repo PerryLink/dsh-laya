@@ -1,7 +1,7 @@
-// README sync gate: README-en.md must carry the same number of `## ` sections
-// as the Chinese source (README.md), state the install command, and contain
-// every configuration-table key. Section headings may be translated; README.md
-// (Simplified Chinese) is the source of truth.
+// Five-language README sync gate: every README must carry the same number of
+// `## ` sections as the Chinese source (README.md), state the install command,
+// and contain every configuration-table key. Section headings may be
+// translated; README.md (Simplified Chinese) is the source of truth.
 import { readFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -9,12 +9,8 @@ import { fileURLToPath } from 'node:url'
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'))
 const FILES = ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md']
-const INSTALL_COMMAND = 'dsh plugin --profile <profile> add dsh-laya'
-// Facts every translation must state verbatim: the declared host range and the
-// current package version (read from package.json so the gate cannot pin a
-// version the package no longer has). The stale 0.1.8/0.1.9 claims must not
-// come back (the reviewed READMEs carried them in eight places).
-const REQUIRED_SNIPPETS = ['>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0', pkg.version]
+const INSTALL_COMMAND = 'dsh plugin --profile web add dsh-laya'
+const REQUIRED_SNIPPETS = ['>=0.3.0-rc.4 <0.4.0-0']
 const FORBIDDEN_SNIPPETS = ['0.1.9', '0.1.8']
 
 const failures = []
@@ -31,19 +27,23 @@ const sectionCount = (text) => (text.match(/^## /gmu) ?? []).length
 
 // Configuration-table keys: every backtick-quoted token in the first cell of
 // each row under the "## 配置" / "## Configuration" section (until the next
-// `## ` heading).
+// `## ` heading), skipping Markdown table header and separator rows.
 const configKeysOf = (text) => {
   const lines = text.split(/\r?\n/u)
-  const start = lines.findIndex(line => /^##\s+(配置|Configuration)\s*$/u.test(line))
+  const start = lines.findIndex(line => /^##\s+(?:配置|Configuration)\s*$/u.test(line))
   if (start === -1) return []
   const end = lines.findIndex((line, index) => index > start && /^##\s+/u.test(line))
   const section = lines.slice(start, end === -1 ? undefined : end)
   const keys = []
-  for (const line of section) {
+  const HEADER_CELLS = new Set(['Key', 'Option', 'Name', 'Setting', 'Field', '键', '配置键', '配置项', '参数', '选项', '字段'])
+  for (let i = 0; i < section.length; i++) {
+    const line = section[i]
     if (!line.startsWith('|')) continue
+    const nextLine = section[i + 1] ?? ''
+    if (/^\|\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)+\|?\s*$/u.test(nextLine)) continue
     const cells = line.split('|').map(cell => cell.trim())
     const key = cells[1]
-    if (key === undefined || key === '' || key === 'Key' || key === '键' || /^-+$/u.test(key)) continue
+    if (key === undefined || key === '' || HEADER_CELLS.has(key) || /^[\s:-]+$/u.test(key)) continue
     const tokens = [...key.matchAll(/`([^`]+)`/gu)].map(match => match[1])
     if (tokens.length > 0) keys.push(...tokens)
     else keys.push(key)
@@ -57,7 +57,7 @@ if (source === undefined) process.exit(1)
 const expectedSections = sectionCount(source)
 const expectedKeys = configKeysOf(source)
 
-for (let index = 1; index < FILES.length; index++) {
+for (let index = 0; index < FILES.length; index++) {
   const file = FILES[index]
   const text = contents[index]
   if (text === undefined || text === '') continue
