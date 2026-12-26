@@ -28,7 +28,7 @@ laya-mcp serve --host 127.0.0.1 --port 8787
 dsh plugin --profile web add dsh-laya
 ```
 
-3. 重载或启动对应 profile 后，在对话中调用 `laya_ask`（传入 `state` 与 `noul` / `choice` / `score` 问题列表）或通过其他插件访问 `ctx.laya.ask(...)`。
+3. 重载或启动对应 profile 后，在对话中直接试一句：`用 laya_ask 判断这段待审文本是否符合发布门禁（noul），并给出置信区间`，或通过其他插件访问 `ctx.laya.ask(...)`。
 
 ## 核心能力
 

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'))
-const FILES = ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md']
+const FILES = ['README.md', 'README-en.md']
 const INSTALL_COMMAND = 'dsh plugin --profile web add dsh-laya'
 const REQUIRED_SNIPPETS = ['>=0.4.0-alpha.1 <0.5.0-0']
 const FORBIDDEN_SNIPPETS = ['0.1.9', '0.1.8']

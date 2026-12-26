@@ -28,7 +28,7 @@ laya-mcp serve --host 127.0.0.1 --port 8787
 dsh plugin --profile web add dsh-laya
 ```
 
-3. Reload the profile and invoke `laya_ask` with a `state` and typed questions (`noul` / `choice` / `score`), or call `ctx.laya.ask(...)` from another plugin.
+3. Reload the profile and try in chat: `Use laya_ask (noul) to judge whether this release note passes the launch gate and return the confidence band`, or call `ctx.laya.ask(...)` from another plugin.
 
 ## Core Capabilities
 
