@@ -483,16 +483,24 @@ export function apply(ctx, rawConfig) {
     )
   }
 
+  const fiberSignal = ctx?.fiber?.signal
+  const mergeSignal = (signal) => {
+    if (signal && fiberSignal && typeof AbortSignal.any === 'function') {
+      return AbortSignal.any([signal, fiberSignal])
+    }
+    return signal ?? fiberSignal
+  }
+
   // Publish the service so any plugin or Host code can ask without a model
   // round-trip. `ask` is the raw passthrough; `health` is here so an operator
   // surface can report whether the model is actually up.
   ctx.effect(() =>
     ctx.provide('laya', {
-      ask: (body, options) => callSidecar(config, '/ask', { body, ...options }),
+      ask: (body, options) => callSidecar(config, '/ask', { body, ...options, signal: mergeSignal(options?.signal) }),
       /** The preflight, with no forward pass. Same arithmetic `/ask` reports. */
-      plan: (body, options) => callSidecar(config, '/plan', { body, ...options }),
-      health: () => runtime.health(),
-      capabilities: () => callSidecar(config, '/capabilities'),
+      plan: (body, options) => callSidecar(config, '/plan', { body, ...options, signal: mergeSignal(options?.signal) }),
+      health: (options) => callSidecar(config, '/health', { ...options, signal: mergeSignal(options?.signal) }),
+      capabilities: (options) => callSidecar(config, '/capabilities', { ...options, signal: mergeSignal(options?.signal) }),
       sidecarUrl: config.sidecarUrl,
       /** Whether state stays on this machine. A fact, not a policy. */
       loopback: isLoopback(config.sidecarUrl),

@@ -10,6 +10,11 @@
 
 *真实截图（2026-12-13）：DeepSeek Harness Web UI 插件面板中的 `dsh-laya` 卡片与配置状态。*
 
+
+### 装完后第一句试试
+
+> 使用 dsh-laya 对当前工作区执行一次快速检查并输出结构化摘要。
+
 ## 简介
 
 `dsh-laya` 将 Laya 有类型本地决策（`noul`、`choice`、`score`）以一等 Cordis 服务 `ctx.laya` 与两个并发安全工具（`laya_ask`、`laya_plan`）接入 DeepSeek Harness。插件通过本机 loopback HTTP（默认 `http://127.0.0.1:8787`）与 Python `laya-mcp serve` 边车通信，直接返回结构化标签、标定区间与刻度分值，原始 `state` 始终留在本地机器。
@@ -29,6 +34,11 @@ dsh plugin --profile web add dsh-laya
 ```
 
 3. 重载或启动对应 profile 后，在对话中直接试一句：`用 laya_ask 判断这段待审文本是否符合发布门禁（noul），并给出置信区间`，或通过其他插件访问 `ctx.laya.ask(...)`。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -77,7 +87,7 @@ dsh plugin --profile web add dsh-laya
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 边车依赖 Python `>=3.10` + PyTorch（约 650 MB 权重）· 最近核验 `dsh-v0.4.0-alpha.1`（2026-12-24）
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 边车依赖 Python `>=3.10` + PyTorch（约 650 MB 权重）· 最近核验 `dsh-v0.4.0-rc.1`（2026-12-24）
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

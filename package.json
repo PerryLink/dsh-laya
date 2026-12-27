@@ -9,7 +9,9 @@
     "laya",
     "decision-model",
     "system-one",
-    "typed-decisions"
+    "typed-decisions",
+    "dsh",
+    "perrylink"
   ],
   "license": "Apache-2.0",
   "type": "module",
