@@ -87,7 +87,7 @@ dsh plugin --profile web add dsh-laya
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 边车依赖 Python `>=3.10` + PyTorch（约 650 MB 权重）· 最近核验 `dsh-v0.4.0-rc.1`（2026-12-24）
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · 边车依赖 Python `>=3.10` + PyTorch（约 650 MB 权重）· 最近核验 `dsh-v0.4.0-rc.1`（2026-12-24）
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
