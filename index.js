@@ -33,6 +33,7 @@ import { defineTool } from '@deepseek-ai/dsh-tools'
 
 import { PLAN_OUTPUT_SCHEMA, shapePlan, summarizePlan } from './plan.js'
 import { startSidecar } from './sidecar.js'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 /** Plugin name, also the service key this plugin publishes. */
 export const name = 'laya'
@@ -485,7 +486,7 @@ export const buildRuntime = (config, logger) => {
 
 /** Cordis plugin entry. */
 export function apply(ctx, rawConfig) {
-  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
+  if (!isFiberLive(ctx)) return
   const config = { ...DEFAULT_CONFIG, ...(rawConfig ?? {}) }
   const logger = makeLogger(ctx, config.logLevel)
   const runtime = buildRuntime(config, logger)
