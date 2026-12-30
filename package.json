@@ -88,7 +88,8 @@
     "@deepseek-ai/dsh-session-projection": "0.4.0-alpha.1",
     "@deepseek-ai/dsh-system-prompt": "0.4.0-alpha.1",
     "@deepseek-ai/dsh-tool-registry-native": "0.4.0-alpha.1",
-    "@deepseek-ai/dsh-tools": "0.4.0-alpha.1"
+    "@deepseek-ai/dsh-tools": "0.4.0-alpha.1",
+    "@perrylink/dsh-core": "^0.1.0"
   },
   "packageManager": "pnpm@11.28.5"
 }
