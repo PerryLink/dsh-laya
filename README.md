@@ -13,7 +13,7 @@
 
 ### 装完后第一句试试
 
-> 使用 dsh-laya 对当前工作区执行一次快速检查并输出结构化摘要。
+> 用 `laya_ask` 对一段待审文本执行本地 `noul` 判定（附清晰 `boundary` 边界），返回三态区间与置信浓度。
 
 ## 简介
 
@@ -87,7 +87,7 @@ dsh plugin --profile web add dsh-laya
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · 边车依赖 Python `>=3.10` + PyTorch（约 650 MB 权重）· 最近核验 `dsh-v0.4.0-rc.1`（2026-12-24）
+DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`（兼容 `0.4.1-alpha.1` PTC 默认模式） · Node `^24.22.3 || >=26.13.1` · 边车依赖 Python `>=3.10` + PyTorch（约 650 MB 权重）· 最近核验 `dsh-v0.4.1-alpha.1`（2026-12-29）
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

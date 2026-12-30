@@ -180,8 +180,20 @@ const isLoopback = (url) => {
  */
 const callSidecar = async (config, path, { body, signal } = {}) => {
   const url = new URL(path, config.sidecarUrl).toString()
-  const timeout = AbortSignal.timeout(config.requestTimeoutMs)
-  const combined = signal ? AbortSignal.any([signal, timeout]) : timeout
+  const controller = new AbortController()
+  const timer = setTimeout(() => {
+    const err = new Error(`Timed out after ${config.requestTimeoutMs} ms`)
+    err.name = 'TimeoutError'
+    controller.abort(err)
+  }, config.requestTimeoutMs)
+  const onAbort = () => controller.abort(signal.reason)
+  if (signal) {
+    if (signal.aborted) {
+      controller.abort(signal.reason)
+    } else {
+      signal.addEventListener('abort', onAbort, { once: true })
+    }
+  }
 
   let response
   try {
@@ -189,7 +201,7 @@ const callSidecar = async (config, path, { body, signal } = {}) => {
       method: body === undefined ? 'GET' : 'POST',
       headers: body === undefined ? undefined : { 'content-type': 'application/json' },
       body: body === undefined ? undefined : JSON.stringify(body),
-      signal: combined,
+      signal: controller.signal,
     })
   } catch (error) {
     // Distinguish "nothing is listening" from "it took too long": the fixes are
@@ -203,6 +215,9 @@ const callSidecar = async (config, path, { body, signal } = {}) => {
     )
     failure.code = aborted ? 'sidecar_timeout' : 'sidecar_unreachable'
     throw failure
+  } finally {
+    clearTimeout(timer)
+    signal?.removeEventListener('abort', onAbort)
   }
 
   let payload
@@ -470,6 +485,7 @@ export const buildRuntime = (config, logger) => {
 
 /** Cordis plugin entry. */
 export function apply(ctx, rawConfig) {
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   const config = { ...DEFAULT_CONFIG, ...(rawConfig ?? {}) }
   const logger = makeLogger(ctx, config.logLevel)
   const runtime = buildRuntime(config, logger)
@@ -483,12 +499,24 @@ export function apply(ctx, rawConfig) {
     )
   }
 
-  const fiberSignal = ctx?.fiber?.signal
-  const mergeSignal = (signal) => {
-    if (signal && fiberSignal && typeof AbortSignal.any === 'function') {
-      return AbortSignal.any([signal, fiberSignal])
+  const fiber = ctx?.fiber
+  const fiberSignal = fiber?.signal
+  if (fiber?.isDisposed || fiberSignal?.aborted) return
+  const withScopedSignal = async (signal, fn) => {
+    if (!signal || !fiberSignal || signal === fiberSignal) return fn(signal ?? fiberSignal)
+    if (signal.aborted) return fn(signal)
+    if (fiberSignal.aborted) return fn(fiberSignal)
+    const controller = new AbortController()
+    const onSig = () => controller.abort(signal.reason)
+    const onFiber = () => controller.abort(fiberSignal.reason)
+    signal.addEventListener('abort', onSig, { once: true })
+    fiberSignal.addEventListener('abort', onFiber, { once: true })
+    try {
+      return await fn(controller.signal)
+    } finally {
+      signal.removeEventListener('abort', onSig)
+      fiberSignal.removeEventListener('abort', onFiber)
     }
-    return signal ?? fiberSignal
   }
 
   // Publish the service so any plugin or Host code can ask without a model
@@ -496,11 +524,11 @@ export function apply(ctx, rawConfig) {
   // surface can report whether the model is actually up.
   ctx.effect(() =>
     ctx.provide('laya', {
-      ask: (body, options) => callSidecar(config, '/ask', { body, ...options, signal: mergeSignal(options?.signal) }),
+      ask: (body, options) => withScopedSignal(options?.signal, (sig) => callSidecar(config, '/ask', { body, ...options, signal: sig })),
       /** The preflight, with no forward pass. Same arithmetic `/ask` reports. */
-      plan: (body, options) => callSidecar(config, '/plan', { body, ...options, signal: mergeSignal(options?.signal) }),
-      health: (options) => callSidecar(config, '/health', { ...options, signal: mergeSignal(options?.signal) }),
-      capabilities: (options) => callSidecar(config, '/capabilities', { ...options, signal: mergeSignal(options?.signal) }),
+      plan: (body, options) => withScopedSignal(options?.signal, (sig) => callSidecar(config, '/plan', { body, ...options, signal: sig })),
+      health: (options) => withScopedSignal(options?.signal, (sig) => callSidecar(config, '/health', { ...options, signal: sig })),
+      capabilities: (options) => withScopedSignal(options?.signal, (sig) => callSidecar(config, '/capabilities', { ...options, signal: sig })),
       sidecarUrl: config.sidecarUrl,
       /** Whether state stays on this machine. A fact, not a policy. */
       loopback: isLoopback(config.sidecarUrl),
