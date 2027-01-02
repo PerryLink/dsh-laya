@@ -1,14 +1,26 @@
-// Five-language README sync gate: every README must carry the same number of
+// Eleven-language README sync gate: every README must carry the same number of
 // `## ` sections as the Chinese source (README.md), state the install command,
-// and contain every configuration-table key. Section headings may be
-// translated; README.md (Simplified Chinese) is the source of truth.
+// link all 11 canonical READMEs, carry required compatibility snippets, and
+// contain every configuration-table key.
 import { readFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'))
-const FILES = ['README.md', 'README-en.md']
+const FILES = [
+  'README.md',
+  'README-en.md',
+  'README-zh-TW.md',
+  'README-ja.md',
+  'README-ko.md',
+  'README-hi.md',
+  'README-es.md',
+  'README-pt.md',
+  'README-fr.md',
+  'README-de.md',
+  'README-ru.md',
+]
 const INSTALL_COMMAND = 'dsh plugin --profile web add dsh-laya'
 const REQUIRED_SNIPPETS = ['>=0.4.0-alpha.1 <0.5.0-0']
 const FORBIDDEN_SNIPPETS = ['0.1.9', '0.1.8']
@@ -25,9 +37,6 @@ const read = (file) => {
 
 const sectionCount = (text) => (text.match(/^## /gmu) ?? []).length
 
-// Configuration-table keys: every backtick-quoted token in the first cell of
-// each row under the "## 配置" / "## Configuration" section (until the next
-// `## ` heading), skipping Markdown table header and separator rows.
 const configKeysOf = (text) => {
   const lines = text.split(/\r?\n/u)
   const start = lines.findIndex(line => /^##\s+(?:配置|Configuration)\s*$/u.test(line))
@@ -35,7 +44,11 @@ const configKeysOf = (text) => {
   const end = lines.findIndex((line, index) => index > start && /^##\s+/u.test(line))
   const section = lines.slice(start, end === -1 ? undefined : end)
   const keys = []
-  const HEADER_CELLS = new Set(['Key', 'Option', 'Name', 'Setting', 'Field', '键', '配置键', '配置项', '参数', '选项', '字段'])
+  const HEADER_CELLS = new Set([
+    'Key', 'Option', 'Name', 'Setting', 'Field',
+    '键', '配置键', '配置项', '参数', '选项', '字段',
+    '設定鍵', 'キー', '키', 'कुंजी', 'Clave', 'Chave', 'Clé', 'Schlüssel', 'Ключ',
+  ])
   for (let i = 0; i < section.length; i++) {
     const line = section[i]
     if (!line.startsWith('|')) continue
@@ -66,6 +79,11 @@ for (let index = 0; index < FILES.length; index++) {
   }
   if (!text.includes(INSTALL_COMMAND)) {
     failures.push(`${file}: missing the install command`)
+  }
+  for (const target of FILES) {
+    if (!text.includes(`(${target})`)) {
+      failures.push(`${file}: missing language-switcher link to (${target})`)
+    }
   }
   for (const key of expectedKeys) {
     if (!text.includes(`\`${key}\``)) failures.push(`${file}: missing the config key \`${key}\``)
